@@ -22,6 +22,7 @@
 \newcommand{\Nk}{N_k}
 \newcommand{\up}{\mathsf E}
 \newcommand{\dn}{\mathsf S}
+\input{reader-annotations}
 \title{Counting Grid Sets with Few Predecessors}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -45,6 +46,7 @@ grid of side \(n\) in fixed dimension \(d\ge2\), such a summary needs
 \end{abstract}
 
 \section{A hidden point}\label{sec:intro}
+\ReaderFocus{thm:sharp}%
 
 Put points on some cells of a grid. A query at a cell \(b\) asks whether there
 is a point at or below \(b\), that is, with both coordinates at most those of
@@ -54,6 +56,7 @@ from both, and the query at the upper cell tells them apart. A summary that
 must survive one change has to know about the hidden point. How much must it
 remember to survive \(k\) changes?
 
+\ReaderFigure{Two grids of four by four cells, with rows counted from the bottom. Each has a marked point in the second column and second row. The nine cells in columns two to four and rows two to four are shaded in both. The first grid has one more marked point, in the third column and fourth row.}%
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=.62]
@@ -79,14 +82,15 @@ call \(b\) a \emph{predecessor} of \(a\). A set \(A\subseteq[n]^d\) is
 of \(k\)-thin subsets of \([m]\times[n]\), the empty set included. Logarithms
 written \(\ln\) are natural.
 
-\begin{theorem}\label{thm:sharp}
+\begin{theorem}[Asymptotic number of \(k\)-thin sets]\label{thm:sharp}\uses{sec:intro}
 As \(k\to\infty\) with \(k=o(R^2)\),
 \[
  \ln \Nk(R,R)=(1+o(1))\,\pi R\sqrt{k/3}.
 \]
-\end{theorem}
+\end{theorem}\uses{prop:upper, lem:lower}
+\ReaderPlate{6}%
 
-\begin{theorem}\label{thm:one}
+\begin{theorem}[Exact number of \(1\)-thin sets]\label{thm:one}\uses{sec:intro}
 For all \(m,n\ge0\),
 \[
  N_1(m,n)=\sum_{j=0}^{\min(m,n)}\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}.
@@ -95,6 +99,7 @@ In particular
 \(\log_2N_1(R,R)=-2R\log_2\rho-\tfrac12\log_2R+O(1)\), where
 \(\rho=0.35220\ldots\) is the real root of \((1-\rho)^2(1-2\rho)=\rho^2\).
 \end{theorem}
+\ReaderPlate{2}%
 
 The general result allows scores. We write \(R\) for the side of a square grid in
 the plane and \(n\) for the side in dimension \(d\). Let \(s\colon[n]^d\to\{0,\dots,S\}\), where
@@ -108,7 +113,7 @@ correct through \(k\) updates exactly when it distinguishes inequivalent
 functions, so the space needed in the worst case is the base-two logarithm of the
 number of classes, rounded up. Let \(C^d_{k,S}(n)\) be this number.
 
-\begin{theorem}\label{thm:scores}
+\begin{theorem}[Summary size up to constant factors]\label{thm:scores}\uses{sec:intro}
 Fix \(d\ge2\). For \(n,S\ge1\) and \(0\le k<n^d\),
 \[
  \log_2 C^d_{k,S}(n)=\Theta_d\!\left(n^d\log_2\!\Bigl(1+\frac{S(k+1)^{1/d}}{n}\Bigr)\right).
@@ -116,6 +121,7 @@ Fix \(d\ge2\). For \(n,S\ge1\) and \(0\le k<n^d\),
 For \(S=1\) the number of classes is the number of \(k\)-thin subsets of
 \([n]^d\).
 \end{theorem}
+\ReaderPlate{3}%
 
 So the order is \(Sn^{d-1}(k+1)^{1/d}\) when \(S(k+1)^{1/d}\le n\), and
 \(n^d\log_2(S(k+1)^{1/d}/n)\) when \(S(k+1)^{1/d}\ge2n\).
@@ -127,7 +133,7 @@ find the constant, as long as the scores are few. Put
 \(c_k=\lim_{R\to\infty}\frac1R\log_2\Nk(R,R)\). The limit exists by
 Theorem~\ref{thm:fixed}.
 
-\begin{theorem}\label{thm:sharpscores}
+\begin{theorem}[Asymptotic summary size for few scores in the plane]\label{thm:sharpscores}\uses{sec:intro, thm:fixed}
 For all \(k\ge0\) and \(S,R\ge1\) we have \(\log_2C^2_{k,S}(R)\le c_kSR\), and
 \[
  \log_2C^2_{k,S}(R)=(1+o(1))\,c_kSR
@@ -135,7 +141,8 @@ For all \(k\ge0\) and \(S,R\ge1\) we have \(\log_2C^2_{k,S}(R)\le c_kSR\), and
 \]
 If also \(k\to\infty\), the right side is
 \((1+o(1))\,\frac{\pi}{\sqrt3\,\ln2}\,SR\sqrt k\).
-\end{theorem}
+\end{theorem}\uses{prop:states, thm:fixed, lem:ck, prop:upper, lem:lower}
+\ReaderPlate{8}%
 
 The last constant is \(2.6167\ldots\). In this range each score level costs as much
 as a separate binary grid.
@@ -184,6 +191,7 @@ Proposition~13]{ALR}; see
 also~\cite[Theorem~2]{BNPU}.
 
 \section{What a summary must distinguish}\label{sec:states}
+\ReaderFocus{prop:states}%
 
 Call a cell \(a\) with \(s(a)>0\) \emph{visible} if at most \(k\) predecessors
 \(b\) of \(a\) have \(s(b)\ge s(a)\). The \emph{visible part} \(v\) of \(s\)
@@ -192,12 +200,13 @@ function \(s\) and a cell \(b\), list the \(k+1\) largest scores of cells at or 
 \(b\), with multiplicity and padded by zeros. These lists form the
 \emph{top table} of \(s\).
 
-\begin{proposition}\label{prop:states}
+\begin{proposition}[Characterizations of \(k\)-equivalence]\label{prop:states}\uses{sec:intro, sec:states}
 For two score functions the following are equivalent: they are
 \(k\)-equivalent, they have the same visible part, and they have the same top
 table. The functions that occur as visible parts are those whose positive
 cells are all visible.
 \end{proposition}
+\ReaderPlate{1}%
 
 We call the functions in the last sentence \emph{\(k\)-thin}. For \(S=1\) they
 are the indicators of \(k\)-thin sets.
@@ -254,6 +263,7 @@ Theorem~\ref{thm:scores}. The point of the theorem is the dependence on \(k\),
 which is far below the factor \(k+1\) that this argument gives.
 
 \section{The order of growth}\label{sec:order}
+\ReaderPartOf{thm:scores}%
 
 We prove Theorem~\ref{thm:scores}. By Proposition~\ref{prop:states} we must
 count the \(k\)-thin functions on \([n]^d\). The letter \(\kappa\) stands for positive
@@ -284,13 +294,14 @@ let \(s\) be a \(k\)-thin function on \([N]^d\), and let \(p\) be a power of two
 \(\{1,\dots,S\}\) into \(\ell\) consecutive classes, some possibly empty. A pair of a cube and
 a class is \emph{occupied} if the cube contains a cell with score in the class.
 
-\begin{lemma}\label{lem:boxes}
+\begin{lemma}[Number of occupied pairs]\label{lem:boxes}\uses{sec:states, sec:order}
 \begin{enumerate}
 \item If \(p\ge\theta\) and every class is a single score, at most
  \(\kappa\ell p^{d-1}\theta\) pairs are occupied.
 \item If \(p/\theta\le\ell\le2p/\theta\), at most \(\kappa p^d\) pairs are occupied.
 \end{enumerate}
 \end{lemma}
+\ReaderPlate{7}%
 
 \begin{proof}
 Group the cubes into blocks of \(\theta^d\) cubes, truncated at the edge, so that there are
@@ -343,7 +354,7 @@ positive cells and the interval of each score. There are at most
 at most \(\kappa n^d\log_2(1+S\theta/n)\).
 
 As \(\theta\le2(k+1)^{1/d}\), both cases give the upper bound, and with the lower bound
-this proves Theorem~\ref{thm:scores}. \qed
+this proves Theorem~\ref{thm:scores}. \qed\proves{thm:scores}\uses{prop:states, lem:boxes}
 
 \section{The sharp constant in the plane}\label{sec:sharp}
 
@@ -353,12 +364,13 @@ Here we prove Theorem~\ref{thm:sharp}. Put \(f(z)=\ln(1+\ee^{-z})\). On
  \int_0^\infty f(z)\dd z=\sum_{r\ge1}\frac{(-1)^{r+1}}{r^2}=\frac{\pi^2}{12}.
 \]
 
-\begin{proposition}\label{prop:upper}
+\begin{proposition}[Explicit upper bound for the number of \(k\)-thin sets]\label{prop:upper}\uses{sec:intro}
 For all \(k\ge0\) and \(R\ge1\),
 \[
  \ln\Nk(R,R)\le \pi R\sqrt{\frac{k+1}3}+\frac94R\ln2+\frac{24}{\pi^2}(k+1).
 \]
-\end{proposition}
+\end{proposition}\uses{sec:sharp}
+\ReaderPlate{4}%
 
 \begin{proof}
 Let \(A\) be \(k\)-thin, and let \(D\) be the set of cells at or below a member
@@ -374,6 +386,7 @@ path strictly above and to the right of the cell's lower left corner are
 \(v_i,\dots,v_{j-1}\). Call their number \(h=j-i\) the \emph{hook length} of the
 cell.
 
+\ReaderFigure{A boundary path from the upper left to the lower right with six east and six south steps. A dark cell lies below the east step i and to the left of the south step j. The five vertices of the path from the end of step i to the start of step j are marked.}%
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=.62]
@@ -401,6 +414,7 @@ sets with the given path by
 \begin{equation}\label{eq:weighted}
  \ee^{\alpha K(2R-1)}\prod_{c\in D}\bigl(1+\ee^{-\alpha h(c)}\bigr).
 \end{equation}
+\ReaderPlate{5}%
 
 Let \(w_i=\tfrac12\) if step \(i\) is east and \(w_i=-\tfrac12\) if it is south,
 and write \(f_r=f(\alpha r)\). The logarithm of the product is
@@ -450,11 +464,12 @@ path could have gained, and positive semidefiniteness says that it does not.
 
 For the lower bound we need a statement that is uniform in \(k\) and \(R\).
 
-\begin{lemma}\label{lem:lower}
+\begin{lemma}[Uniform lower bound for the number of \(k\)-thin sets]\label{lem:lower}\uses{sec:intro}
 For every \(\varepsilon>0\) there are \(k_0\) and \(\lambda\) such that
 \(\ln\Nk(R,R)\ge(1-\varepsilon)\pi R\sqrt{k/3}\) for all \(k\ge k_0\) and
 \(R\ge\lambda\sqrt k\).
-\end{lemma}
+\end{lemma}\uses{sec:sharp}
+\ReaderPlate{6}%
 
 \begin{proof}
 If \(A\subseteq[m]\times[n]\) and \(A'\subseteq[m']\times[n']\) are \(k\)-thin, place \(A\)
@@ -503,6 +518,7 @@ bound.
 \end{proof}
 
 \section{One predecessor}\label{sec:one}
+\ReaderFocus{thm:one}%
 
 \begin{proof}[Proof of Theorem~\ref{thm:one}]
 Let \(A\) be \(1\)-thin. If \(b<a\) in \(A\), then \(b\) has no predecessor and
@@ -551,15 +567,16 @@ modulus \((2\rho)^{-1/2}>\rho\). The sum is thus of order \((2\rho)^{-2R}\).
 The values of \(N_1(R,R)\) for \(R=1,2,3,4\) are \(2,12,82,580\).
 
 \section{A fixed number of predecessors}\label{sec:fixed}
+\ReaderFocus{thm:fixed}%
 
 Theorem~\ref{thm:one} is the first case of a general fact.
 
-\begin{theorem}\label{thm:fixed}
+\begin{theorem}[Rationality and growth rate for fixed \(k\)]\label{thm:fixed}\uses{sec:intro}
 For every fixed \(k\) the series \(G_k(x,y)=\sum_{m,n}\Nk(m,n)x^my^n\) is a
 rational function. The limit
 \(c_k=\lim_{R\to\infty}\frac1R\log_2\Nk(R,R)\) exists and equals
 \(-2\log_2z_k\), where \(z_k\) is the least positive pole of \(G_k(z,z)\).
-\end{theorem}
+\end{theorem}\uses{sec:one, eq:super, prop:upper}\ReaderCites{ALR}
 
 \begin{proof}
 As in Section~\ref{sec:one}, it is enough to enumerate the \(k\)-thin sets that
@@ -613,15 +630,16 @@ Proposition~\ref{prop:upper}.}\label{tab:constants}
 \end{table}
 
 \section{Few scores in the plane}\label{sec:few}
+\ReaderFocus{thm:sharpscores}%
 
 We prove Theorem~\ref{thm:sharpscores}. The lower bound uses the following consequence of
 the previous sections.
 
-\begin{lemma}\label{lem:ck}
+\begin{lemma}[Uniform lower bound by the growth rate]\label{lem:ck}\uses{sec:intro, thm:fixed}
 For every \(\varepsilon>0\) there is \(\lambda\) such that
 \(\log_2\Nk(m,m)\ge(1-\varepsilon)c_km\) for all \(k\ge0\) and
 \(m\ge\lambda\sqrt{k+1}\).
-\end{lemma}
+\end{lemma}\uses{prop:upper, lem:lower, thm:fixed}
 
 \begin{proof}
 By Proposition~\ref{prop:upper}, \(c_k\ln2\le\pi\sqrt{(k+1)/3}+\frac94\ln2\). So
@@ -665,7 +683,7 @@ value of \(c_k\).
  MacMahon's formula.
 \end{enumerate}
 
-\section*{Computation}
+\section*{Computation}\label{sec:computation}
 
 The entries of Table~\ref{tab:constants} were computed by an exact symbolic
 solution of the transfer system in the proof of Theorem~\ref{thm:fixed}, with

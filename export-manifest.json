@@ -1,6 +1,6 @@
 {
-  "content_sha256": "17d280fbc473d3c4c3854313942c2f6c43e868463c8bdfb49cc586d964feb981",
-  "excluded_path_count": 0,
+  "content_sha256": "900d9590add4aa3c81a6132b830eb373cce8e1759aa0c0119b54f3c48bcdfeef",
+  "excluded_path_count": 24,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
   "files": [
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "30f9650d8638951ca92b9a9dfcf03a5a26c0f1beeeb9022cd459018138f3f9ab",
+      "sha256": "a928dcf97600be5969ed4b845dd3acf22f69c52cd8fc4cbbc82c694159aaba8a",
       "source_blob": null
     },
     {
@@ -92,31 +92,40 @@
       "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
     },
     {
-      "bytes": 355290,
+      "bytes": 355679,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "31901a4c4c76716a3dc4658670668909e7de930fb858ae76f12f634881a7950c",
-      "source_blob": "1497928c81201d2b96fe5187225ae2c1cf7ffefe"
+      "sha256": "f40f5983f856daf190355eec055a7f73bdfe0191982be1c58dbce80299e01703",
+      "source_blob": "9d14d3dce88f747f600d0678f480daa9f8895ce4"
     },
     {
-      "bytes": 37358,
+      "bytes": 39180,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "dc4447b9a7aabb89605fcdfdcac96b6d351b3a571465c359f42315dd6df9ae5c",
-      "source_blob": "68866b5ba6f7993b12bf09141ed9bf7b46e760d5"
+      "sha256": "f4c293439197090e46a3b7d495bd934219d162b3c7d73634db34b0ea700fee50",
+      "source_blob": "d3f5eb5094ad2244f9ba2fe004053b7aefb733f9"
     },
     {
-      "bytes": 17806,
+      "bytes": 21352,
       "mode": "100644",
       "path": "notation/symbols.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "f64e7fdf4adb95a14d9413e0397859da14c746f0590a776abe02a688a5823401",
-      "source_blob": "1170dbd30b096455996467296d9c985b21942605"
+      "sha256": "ade2d621bef0fc126e0b81dd3d663575be5b90e4c688b73e7e204471e0b6cacc",
+      "source_blob": "8b4ecf5f96e410e108528857dfdfd76fd1ec8866"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
     },
     {
       "bytes": 4467,
@@ -137,31 +146,31 @@
       "source_blob": "412f0d7bb1ea4a4f302b9aff85dd87e0ac54f3a5"
     },
     {
-      "bytes": 718132,
+      "bytes": 718137,
       "mode": "100644",
       "path": "visual_proof/grid-guide.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "c4039b0ad4d51ca0ac5f9c43b356c2509348a11851a89b962d37042b722671e4",
-      "source_blob": "331c27016d9aba3458452e3b54e69052d37d0f69"
+      "sha256": "2c1c7005dd992a67936752d76bab376475e7a2395b29c0acdf87ca83d6619409",
+      "source_blob": "eb10603c961a91202864efce5f4a66cb7838c047"
     },
     {
-      "bytes": 25227,
+      "bytes": 25287,
       "mode": "100644",
       "path": "visual_proof/grid-guide.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "6076feb7d15a9209ae56ae4b5b84b67dedbc16163ce3a755bb2583860fd18d91",
-      "source_blob": "e41a3354f5950cd2083e6d37a46a01bd648575fc"
+      "sha256": "8f815bd03327a72d7fc7c53f8efa247c679bb2b9a490d7d34a6cff2e87ff012d",
+      "source_blob": "fc596fc605ec47b86e8fb4cad508c0ed99d180c0"
     },
     {
-      "bytes": 147477,
+      "bytes": 144382,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "4aeba3ad1a4409c8c601d9baa56308c17dc387fe4ba47c1480c21986fb983c57",
-      "source_blob": "18561a3dd659433290dfcea4393886217b13eda8"
+      "sha256": "c3bc36e57cab9619ceeb51d65b2525069d5fbf081d34e693abc207b8fa85a7ad",
+      "source_blob": "8a2ec30eb6b49c12c4866924e6562e8a400a68c7"
     },
     {
       "bytes": 297676,
