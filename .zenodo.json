@@ -7,7 +7,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "A grid set is k-thin if each member has at most k strict predecessors in the set under the componentwise order. We give an exact formula for the number of such sets when k = 1 and a sharp asymptotic for the logarithm of the count on a square grid when k grows but is small compared with the area. The upper bound weights vertices along a staircase boundary. A random band with decreasing density gives a matching lower bound. These counts determine the storage needed to answer dominance queries after changes to the data. We also treat several score levels and higher dimensions. The paper includes a visual guide and verification scripts.",
+  "description": "A grid set is k-thin if each member has at most k strict predecessors in the set under the componentwise order. We give an exact formula for the number of such sets when k = 1 and a sharp asymptotic for the logarithm of the count on a rectangular grid when k grows but is small compared with the area and the ratio of the sides is small compared with k. The upper bound reads each row as a partition into distinct parts. A random band with decreasing density gives a matching lower bound. The boundary of a typical set is nearly straight. These counts determine the storage needed to answer dominance queries after changes to the data. We also treat several score levels and higher dimensions. The paper includes a visual guide and verification scripts.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "upload_type": "publication",

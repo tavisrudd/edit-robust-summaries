@@ -50,14 +50,10 @@ pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
 \newcommand{\squaregrid}[1]{\draw[mesh,step=1] (0,0) grid (#1,#1);}
 \newcommand{\dotat}[2]{\fill[blue] (#1+.5,#2+.5) circle[radius=.175];}
 \newcommand{\pick}[2]{\fill[red] (#1+.5,#2+.5) ++(0,.235)--++(.235,-.235)--++(-.235,-.235)--++(-.235,.235)--cycle;}
-\newcommand{\hookgrid}[1][1]{
+\newcommand{\armgrid}{
  \fill[blue!8] (0,0)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0)--cycle;
- \fill[red!23] (1,1) rectangle (2,2);
  \squaregrid{6}
- \draw[pathline] (0,6)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0);
- \draw[red,line width=1pt,dashed] (1,4)--(1,1)--(4,1);
- \pick{1}{1}
- \ifnum#1=1 \foreach \x/\y in {2/4,3/4,3/3,3/2,4/2}{\filldraw[fill=red,draw=white,line width=.6pt] (\x,\y) circle[radius=.105];}\fi}
+ \draw[pathline] (0,6)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0);}
 \newcommand{\gap}{\end{panel}\hfill\begin{panel}}
 \newcommand{\explain}[1]{\captionline{#1}\vspace{9pt}}
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
@@ -75,12 +71,15 @@ pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
 \begin{minipage}{.5\linewidth}
 \centering
 \begin{tikzpicture}[x=1.44cm,y=1.44cm,line cap=round,line join=round]
-\hookgrid
-\foreach \x/\y/\i/\dir in {2/4/1/above,3/4/2/above,3/3/3/right,3/2/4/below,4/2/5/right}
-\node[\dir=6pt,red,fill=white,inner sep=1pt] at (\x,\y) {\large$\i$};
+\armgrid
+\fill[red!16] (0,1) rectangle (4,2);
+\draw[mesh,step=1] (0,1) grid (4,2);
+\pick{0}{1}
+\draw[pathline] (4,2)--(4,1);
+\foreach \i in {1,...,4}{\node[red,fill=white,inner sep=1.5pt] at (\i-.5,.62) {\large$\i$};}
 \end{tikzpicture}\par\vspace{14pt}
 \begin{minipage}{.81\linewidth}
-\captionline{\argumentlabel{\scalebox{0.98}[1]{\phantom{exact}} \scalebox{0.98}[1]{\phantom{example}}}\quad Start at the lower left corner of the diamond's cell. Exactly five vertices of the staircase lie strictly above it and to its right. Plate 4 shows why they matter.}
+\captionline{\argumentlabel{\scalebox{0.98}[1]{\phantom{exact}} \scalebox{0.98}[1]{\phantom{example}}}\quad Start at the diamond and walk right until you meet the staircase. You visit four cells, counting the first. Plate 4 shows why this distance matters.}
 \end{minipage}
 \end{minipage}\par\vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in eight plates}
@@ -233,103 +232,102 @@ must also account for where their points can go.
 \end{panel}
 \takeaway{The natural depth is of order $\sqrt{k+1}$. How much freedom is there at each depth?}
 
-\plate{4}{THE STAIRCASE}{Each chosen cell appears in as many rectangles as its hook length}
-{Shade every cell at or below a chosen point. Along the boundary, each vertex looks into a rectangle to its southwest.}
+\plate{4}{THE STAIRCASE}{The distances from the chosen cells to the boundary have a bounded sum}
+{Shade every cell at or below a chosen point. From each chosen cell, count the shaded cells to the right, starting with the cell itself.}
 \begin{panel}
-\sub{Look down from a vertex}{local argument}
-Draw each cell as a unit square. A vertex $(x,y)$ sees the cells whose
-lower left corners have both coordinates strictly smaller than its own.
+\sub{Measure along the rows}{exact example}
+Call this count the \emph{arm} of the chosen cell. The diamond has arm 4. The other
+arms are printed in their cells.
 \begin{fig}
 \begin{scope}[shift={(.55,.15)},x=.88cm,y=.88cm]
-\hookgrid[0]
-\fill[gold!24] (0,0) rectangle (3,3);
-\draw[mesh] (0,0) grid (3,3);
-\draw[gold,very thick] (0,0) rectangle (3,3);
-\foreach \x/\y in {0/4,2/3,3/1,5/0}{\dotat{\x}{\y}}
-\pick{1}{1}
-\draw[red,line width=1pt] (3,3) circle[radius=.22];
+\armgrid
+\fill[red!16] (0,1) rectangle (4,2);
+\draw[mesh,step=1] (0,1) grid (4,2);
+\draw[pathline] (4,2)--(4,1);
+\pick{0}{1}
+\foreach \x/\y/\l in {1/0/5,5/0/1,3/1/1,0/2/3,2/3/1,0/4/1}{\node[blue] at (\x+.5,\y+.5) {\large$\l$};}
 \end{scope}
-\node[anchor=west,text width=5.2cm] at (6.5,3.95) {The ring marks $(3,3)$. Its rectangle has nine cells but contains only one chosen point.};
-\node[anchor=west,text width=5.2cm] at (6.5,1.9) {The top cell $(2,2)$ of the rectangle is below the disk at $(2,3)$.};
+\node[anchor=west,text width=5.2cm] at (6.5,3.95) {The second row from the bottom has arms 4 and 1.};
+\node[anchor=west,text width=5.2cm] at (6.5,1.9) {Tell a friend only the staircase and these two numbers. They can place both points.};
 \end{fig}
-\explain{Here the four disks and the diamond generate the shaded region. The diamond is a predecessor of the two middle disks.}
-Every nonempty vertex rectangle has a highest cell below or equal to
-a chosen point. The rectangle can therefore contain at most $K=k+1$
-chosen points, allowing for that point itself.
+\explain{Seven chosen cells generate the shaded region. No cell has more than three chosen predecessors, so the set is allowed for $k=3$.}
+Two chosen cells in one row have different arms. The staircase and the
+arms in each row therefore determine the whole set. How large can the
+arms be?
 \gap
-\sub{Look back from the cell}{exact example}
-Which vertices see the diamond? Start at the east step crossing its
-column. Stop just before the south step passing its row.
+\sub{Count the arms that reach one column}{local argument}
+Fix a column. The arm of a chosen cell reaches it exactly when the cell lies
+at or below the highest shaded cell of that column.
 \begin{fig}
 \begin{scope}[shift={(.55,.15)},x=.88cm,y=.88cm]
-\hookgrid
-\node[above] at (1.5,4.04) {$i$};
-\node[right] at (4.03,1.5) {$j$};
+\armgrid
+\fill[gold!30] (3,0) rectangle (4,2);
+\draw[mesh,step=1] (3,0) grid (4,2);
+\draw[pathline] (3,2)--(4,2)--(4,1);
+\foreach \x/\y/\e in {1/0/6,0/1/4}{\draw[red,line width=1pt,->] (\x+.5,\y+.17)--(\e-.06,\y+.17);}
+\pick{1}{0}\pick{0}{1}\pick{3}{1}
+\foreach \x/\y in {5/0,0/2,2/3,0/4}{\dotat{\x}{\y}}
 \end{scope}
-\foreach \i in {0,...,4}{
- \fill[red] ({6.74+\i*1.08},3.45) circle (2.6pt);
- \node at ({6.74+\i*1.08},2.9) {$\the\numexpr4+\i\relax$};}
-\node at (8.9,4.23) {vertex after step};
-\node at (8.9,1.6) {$h=j-i=9-4=5$};
+\node[anchor=west,text width=5.2cm] at (6.5,3.95) {Three arms reach the ochre column. They start at the three diamonds.};
+\node[anchor=west,text width=5.2cm] at (6.5,1.9) {The diamond at the top of the column has the other two as predecessors.};
 \end{fig}
-\explain{Read the path from the upper left. The five marked vertices are the only ones strictly northeast of the cell's lower left corner.}
-Each chosen cell $c$ appears in exactly $h(c)$ rectangles. Sum the
-rectangle bounds over all $2R-1$ interior vertices. The same sum
-counts the hook length of every chosen cell once.
+\explain{The top shaded cell of a column need not be chosen. It is always at or below a chosen point, and that point has at most $k$ predecessors.}
+So at most $k+1$ arms reach any column, counting that point itself. Add
+over the $R$ columns. Each arm is counted once for every cell in it.
 \end{panel}
-\takeaway{For any such path its generating set $A$ satisfies $\sum_{c\in A}h(c)\le (2R-1)(k+1)$.}
+\takeaway{For every $k$-thin set in an $R$ by $R$ grid, the arms sum to at most $R(k+1)$.}
 
-\plate{5}{THE UPPER BOUND}{One upper bound on the count holds for every staircase}
-{Hold the path fixed. Charge a cell according to how many times the staircase sees it. Then compare all possible staircases at once.}
+\plate{5}{THE UPPER BOUND}{Partitions into distinct parts give the constant}
+{Hold the staircase fixed and count the possible lists of arms. Then compare a crooked staircase with a straight one.}
 \begin{panel}
-\sub{Give every subset a weight}{local argument}
-Let $N_k$ count the $k$-thin subsets of the square. Put $L=(2R-1)(k+1)$ and choose $\alpha>0$. An allowed set with this boundary
-has weight $\exp(\alpha L-\alpha\sum_{c\in A} h(c))$ at least one.
+\sub{Choose the arms in each row}{local argument}
+In a row, each possible arm $1,2,3,\ldots$ is used once or not at all. Put $K=k+1$ and give
+an arm $r$ the weight $e^{-\alpha r}$, with $\alpha>0$.
 \begin{fig}
-\foreach \i/\h in {0/1,1/3,2/5}{
-\begin{scope}[shift={({.5+4*\i},.42)}]
-\node at (1.45,4.65) {$h=\h$};
-\draw[blue,line width=.9pt] (.34,3) rectangle (1.22,3.88);
-\draw[blue,line width=.9pt] (1.7,3) rectangle (2.58,3.88);
-\fill[red] (2.14,3.44) circle(3pt);
-\ifnum\h=1\def\coef{}\else\def\coef{\h}\fi\node at (.78,2.47) {$1$};
-\node at (2.14,2.47) {$e^{-\coef\alpha}$};
-\draw[secondary] (.78,2.05)--(1.45,1.5)--(2.14,2.05);
-\node at (1.45,.94) {$1+e^{-\coef\alpha}$};
-\end{scope}}
+\foreach \r in {1,...,5}{
+ \pgfmathsetmacro{\a}{.75+2.05*(5-\r)}
+ \ifnum\r=4 \fill[red!16] (\a,3.35) rectangle ++(1.7,1);\fi
+ \ifnum\r=1 \fill[red!16] (\a,3.35) rectangle ++(1.7,1);\fi
+ \draw[blue,line width=.9pt] (\a,3.35) rectangle ++(1.7,1);
+ \node at (\a+.85,3.85) {\large$\r$};
+ \ifnum\r=1\def\coef{}\else\def\coef{\r}\fi
+ \node at (\a+.85,2.7) {$1+e^{-\coef\alpha}$};}
+\draw[pathline] (10.86,3.1)--(10.86,4.75);
+\node at (6,1.75) {weight of the red choice: $e^{-4\alpha}\cdot e^{-\alpha}=e^{-(4+1)\alpha}$};
+\node at (6,.7) {all choices in one row: $\displaystyle\prod_{r\ge1}\bigl(1+e^{-r\alpha}\bigr)$};
 \end{fig}
-\explain{Three example factors. At every cell add the weights for leaving it empty and for choosing it. Multiply over the whole shaded shape $D$.}
-First sum over the allowed sets with that boundary. Now enlarge the sum
-to \emph{every} subset of $D$ since the extra weights are positive. Keep
-the same hooks, even for subsets with a different boundary. The count
-is at most
+\explain{The red choice is the row with arms 4 and 1 on Plate 4. A set of distinct positive integers is a partition into distinct parts.}
+An allowed set has total arm length at most $RK$. So $e^{\alpha RK}$ times the product
+over all $R$ rows is at least the number of allowed sets with this
+staircase. Since $\sum_{r\ge1}\ln(1+e^{-r\alpha})\le\pi^2/(12\alpha)$, the logarithm of the number is at most
 \[
- e^{\alpha L}\prod_{c\in D}(1+e^{-\alpha h(c)}).
+ \alpha RK+\frac{\pi^2R}{12\alpha}=\pi R\sqrt{K/3}\qquad\text{for }\alpha=\pi/\sqrt{12K}.
 \]
 \gap
-\sub{An overlap is a square in disguise}{local argument}
-Write $w_i=+\tfrac12$ for an east step and $-\tfrac12$ for a south step.
-Each hook starts east and ends south. Its indicator for steps $i<j$
-is $(\tfrac12+w_i)(\tfrac12-w_j)$.
+\sub{Cut a crooked staircase at one vertex}{local argument}
+The bound is the same for every staircase. A crooked one does worse.
+Cut it at the ringed vertex and look at the three boxes.
 \begin{fig}
-\foreach \i in {1,...,7}{\node[secondary] at ({1.2+\i*1.2},5) {$\i$};}
-\foreach \j/\x/\l in {0/1/i,1/3/j}{
- \foreach \q in {0,...,3}{
-  \pgfmathsetmacro{\xx}{.6+1.2*(\x+\q)}
-  \draw[blue,fill=blue!8] (\xx,{3.62-\j}) rectangle ++(1.2,.72);}
- \node at (.95,{3.98-\j}) {$I_{\l}$};}
-\foreach \q in {3,4}{\fill[red] ({1.2+\q*1.2},3.98) circle(2.6pt);
-\fill[red] ({1.2+\q*1.2},2.98) circle(2.6pt);}
-\node at (6,1.68) {$|I_i\cap I_j|=(4-|i-j|)_+=2$};
-\node at (6,.66) {$\displaystyle\sum_{i,j} w_iw_j|I_i\cap I_j|=\sum_a\Big(\sum_{i:\,a\in I_i}w_i\Big)^2\ge0$};
+\begin{scope}[shift={(.55,.15)},x=.88cm,y=.88cm]
+\fill[gold!24] (0,0) rectangle (4,5);
+\fill[blue!14] (0,5) rectangle (4,6);
+\fill[blue!14] (4,0) rectangle (6,5);
+\squaregrid{6}
+\draw[guide] (0,6)--(6,0);
+\draw[blue,line width=.9pt] (0,5) rectangle (4,6) (4,0) rectangle (6,5);
+\draw[pathline] (0,6)--(2,6)--(2,5)--(4,5)--(4,3)--(5,3)--(5,1)--(6,1)--(6,0);
+\draw[red,line width=1.2pt] (4,5) circle[radius=.22];
+\end{scope}
+\node[anchor=west,text width=5.2cm] at (6.5,4.35) {The ochre box lies below the ringed vertex. It holds at most $K$ points.};
+\node[anchor=west,text width=5.2cm] at (6.5,2.7) {The blue boxes have sides $4,1$ and $2,5$. In place of $R=6$ they give};
+\node[anchor=west] at (6.5,1.45) {$\sqrt{4\cdot1}+\sqrt{2\cdot5}=5.16\ldots$};
 \end{fig}
-\explain{Slide intervals of length four. Their overlap counts a pair of steps once per shared slot. Regroup by slot to get squares.}
-Taking logs pairs the indicator above with $f_{j-i}$. For $f_r=\ln(1+e^{-\alpha r})$, convexity writes $f_r$ as a sum of
-$(q-r)_+$ with weights $f_{q-1}-2f_q+f_{q+1}\ge0$. Thus the quadratic
-term $-\sum_{i<j} f_{j-i} w_i w_j$ costs at most the missing diagonal,
-$R\ln(2)/4$.
+\explain{A box with sides $a$ and $b$ gives $\pi\sqrt{abK/3}$ by the count on the left. The dashed line is the straight boundary.}
+When $k\to\infty$ and $k=o(R^2)$, the few points of the ochre box do not affect the
+leading term. The loss in the blue boxes does. Corollary~4.3 turns it
+into a probability.
 \end{panel}
-\takeaway{Proposition 4.1 balances $2\alpha RK$ against $\pi^2R/(24\alpha)$ to give $\ln N_k\le\pi R\sqrt{K/3}+O(R+K)$.}
+\takeaway{As $k\to\infty$ with $k=o(R^2)$, a random boundary strays $\varepsilon R$ from $x+y=R$ with probability at most $e^{-(\varepsilon^2/2-o(1))\pi R\sqrt{k/3}}$.}
 
 \plate{6}{THE LOWER BOUND}{A random band matches the leading term of the upper bound}
 {Start at the antidiagonal. As you step southwest, a chosen point can be seen from more cells. Make it less likely to appear.}
@@ -356,8 +354,8 @@ Count the cells on that level at or below a candidate on the leading diagonal.
 \explain{Dots here mark candidate positions. Their coordinate deficits sum to $z$. The first row counts the diamond itself, so $z+1$ is a safe upper bound.}
 For a candidate already at depth $t$, there are at most
 $\max(0,z-t+1)$ such cells. With independent probabilities $p_z$,
-the expected number of chosen predecessors is therefore at most
-$\sum_{z\ge0}(z+1)p_z$.
+the expected number of chosen cells at or below the candidate is
+therefore at most $\sum_{z\ge0}(z+1)p_z$.
 \gap
 \sub{Spend the allowance gradually}{from the paper}
 Use $p_z=1/(1+e^{\mu z})$. At the leading diagonal each cell gets a
@@ -371,7 +369,7 @@ fair coin. Deeper cells are less likely to be chosen.
 \foreach \x in {0,...,5}\fill[red] ({1+1.9*\x},{1+7.6/(1+exp(\x))}) circle(2.55pt);
 \node[blue] at (7.32,3.52) {$p_z=1/(1+e^{\mu z})$};
 \end{fig}
-\explain{The curve uses scaled depth. Dots give values at integer multiples of the horizontal unit. Lemma 4.2 chooses $\mu$ just above $\pi/\sqrt{12k}$.}
+\explain{The curve uses scaled depth. Dots give values at integer multiples of the horizontal unit. For squares, Lemma 4.2 takes $\mu$ just above $\pi/\sqrt{12k}$.}
 On suitable blocks this leaves enough slack that exceeding $k$
 predecessors anywhere in the band is unlikely. The lemma converts the
 entropy of these independent choices into a log count of at least

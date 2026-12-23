@@ -7,6 +7,8 @@ check update:
 	nix develop 'path:.#manuscript-pdf' --command $(MAKE) typeset guide ACTION=$@
 
 typeset:
+	@sha256sum --quiet -c verification/SHA256SUMS
+	@grep -q "$$(sha256sum verification/SHA256SUMS | cut -d' ' -f1)" main.tex || { echo 'main.tex prints an old manifest hash'; exit 1; }
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
 	for pass in 1 2 3; do \
 	  pdflatex -halt-on-error -interaction=nonstopmode -file-line-error \

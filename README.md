@@ -6,13 +6,13 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF) ↗](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [Visual guide (PDF) ↗](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [TeX source](main.tex) · [Build and verification](#build-and-verification)
 
-Call a subset of a grid *k*-thin if each member lies above at most *k* others in the componentwise order. We prove that the number of *k*-thin subsets of an R × R grid is exp((1 + o(1)) πR√(k/3)) as k → ∞ with k = o(R²), and give an explicit formula for k = 1. The constant comes from a weighting of the vertices on the boundary path of the set, matched by a random band whose density decays with depth. The *k*-thin sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after *k* changes to the data. For scores 0, …, S on a grid of side *n* in fixed dimension d ≥ 2, such a summary needs Θ(nᵈ log(1 + S(k+1)^(1/d)/n)) bits, uniformly in *n*, *S* and k < nᵈ. In the plane the space is asymptotic to (π/(√3 ln 2)) SR√k bits when k → ∞ and S√k/R → 0.
+Call a subset of a grid *k*-thin if each member lies above at most *k* others in the componentwise order. We prove that the number of *k*-thin subsets of an m × n grid is exp((1 + o(1)) π√(mnk/3)) as k → ∞ with k = o(mn) and the ratio of the sides o(k), and give an explicit formula for k = 1. The constant comes from partitions into distinct parts: in each row, the distances of the members from the boundary of the set are distinct, and their total over all rows is at most k + 1 times the number of columns. A random band whose density decays with depth gives the matching lower bound. The *k*-thin sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after *k* changes to the data. For scores 0, …, S on a grid of side *n* in fixed dimension d ≥ 2, such a summary needs Θ(nᵈ log(1 + S(k+1)^(1/d)/n)) bits, uniformly in *n*, *S* and k < nᵈ. In the plane the space is asymptotic to (π/(√3 ln 2)) SR√k bits when k → ∞ and S√k/R → 0.
 
 ## Visual guide
 
 Which points can you afford to forget if the data might change tomorrow? This guide to *Counting Grid Sets with Few Predecessors* follows one hidden point through the exact one-edit count and the matching bounds for growing edit budgets. It ends with the cost of retaining several score levels. The proof of the asymptotic estimates is in the manuscript. [Open the guide (PDF) ↗](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
 
-[![Cover. The selected grid cell lies southwest of five marked staircase vertices.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
+[![Cover. The selected cell is the first of four shaded cells in its row before the staircase.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
@@ -43,11 +43,11 @@ Which points can you afford to forget if the data might change tomorrow? This gu
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. A vertex sees a rectangle. The same diamond occurs under vertices four through eight.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf#page=5)
+[![Plate 4. Each chosen cell has an arm, its distance to the staircase along the row. Three arms reach the marked column.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. Overlap of sliding intervals gives a sum of squares in the upper bound.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf#page=6)
+[![Plate 5. The arms in a row form a partition into distinct parts. Cutting a crooked staircase at a vertex leaves two boxes with a smaller bound.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
@@ -67,7 +67,7 @@ Which points can you afford to forget if the data might change tomorrow? This gu
 
 `make update` builds the manuscript, the [visual guide](visual_proof/grid-guide.tex) and its nine page images. `make check` rebuilds them and compares the bytes.
 
-Only the table of growth constants depends on computation. `python3 verification/transfer.py 3` solves the transfer system of the rationality theorem exactly for k = 0, 1, 2, 3 and compares the series with exhaustive counts on small grids. It needs Python 3 and SymPy. `python3 verification/check_enumeration.py` needs only Python 3. It counts *k*-thin sets by a row recursion and compares the counts for k = 1 with the explicit formula. It also fits the denominators of the generating functions to the counts, as a second route to the table.
+Only the table of growth constants depends on computation. [verification/README.md](verification/README.md) explains the two programs and what each one checks.
 
 ## AI assistance
 

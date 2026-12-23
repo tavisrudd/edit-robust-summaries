@@ -1,6 +1,6 @@
 \pdftrailerid{}
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,margin=29mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -9,6 +9,7 @@
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \hypersetup{pdfsubject={Enumeration of subsets of a grid with bounded dominance},
  pdfkeywords={forbidden subposets, plane partitions, pattern avoidance, dominance queries}}
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,8 +21,6 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\Nk}{N_k}
-\newcommand{\up}{\mathsf E}
-\newcommand{\dn}{\mathsf S}
 \input{reader-annotations}
 \title{Counting Grid Sets with Few Predecessors}
 \author{Tavis Rudd}
@@ -31,11 +30,13 @@
 \begin{abstract}
 Call a subset of a grid \(k\)-thin if each member lies above at most \(k\)
 others in the componentwise order. We prove that the number of \(k\)-thin
-subsets of an \(R\times R\) grid is
-\(\exp\bigl((1+o(1))\,\pi R\sqrt{k/3}\,\bigr)\) as \(k\to\infty\) with
-\(k=o(R^2)\), and give an explicit formula for \(k=1\). The constant comes from a weighting of
-the vertices on the boundary path of the set, matched by a random band whose density decays with
-depth. The \(k\)-thin sets are the
+subsets of an \(m\times n\) grid is
+\(\exp\bigl((1+o(1))\,\pi\sqrt{mnk/3}\,\bigr)\) as \(k\to\infty\) with
+\(k=o(mn)\) and the ratio of the sides \(o(k)\), and give an explicit formula for \(k=1\).
+The constant comes from partitions into distinct parts: in each row, the distances of the members
+from the boundary of the set are distinct, and their total over all rows is at most \(k+1\) times the
+number of columns. A random band whose
+density decays with depth gives the matching lower bound. The \(k\)-thin sets are the
 states that a summary of the grid must distinguish if it is to answer every
 dominance query after \(k\) changes to the data. For scores \(0,\dots,S\) on a
 grid of side \(n\) in fixed dimension \(d\ge2\), such a summary needs
@@ -80,22 +81,27 @@ call \(b\) a \emph{predecessor} of \(a\). A set \(A\subseteq[n]^d\) is
 \emph{\(k\)-thin} if every member of \(A\) has at most \(k\) predecessors in
 \(A\). The \(0\)-thin sets are the antichains. Let \(\Nk(m,n)\) be the number
 of \(k\)-thin subsets of \([m]\times[n]\), the empty set included. Logarithms
-written \(\ln\) are natural.
+written \(\ln\) are natural. Proposition~\ref{prop:states} shows that a summary that survives \(k\)
+changes must distinguish exactly the \(k\)-thin sets, so we count them.
 
 \begin{theorem}[Asymptotic number of \(k\)-thin sets]\label{thm:sharp}\uses{sec:intro}
-As \(k\to\infty\) with \(k=o(R^2)\),
+Let \(k\to\infty\) with \(k=o(mn)\), \(m=o(kn)\) and \(n=o(km)\). Then
 \[
- \ln \Nk(R,R)=(1+o(1))\,\pi R\sqrt{k/3}.
+ \ln \Nk(m,n)=(1+o(1))\,\pi\sqrt{mnk/3}.
 \]
+In particular \(\ln\Nk(R,R)=(1+o(1))\,\pi R\sqrt{k/3}\) when \(k\to\infty\) and \(k=o(R^2)\).
 \end{theorem}\uses{prop:upper, lem:lower}
 \ReaderPlate{6}%
+
+Both restrictions are necessary. As \(k\to\infty\), the formula holds only if \(k=o(mn)\) and the ratio of the
+longer side to the shorter is \(o(k)\) (Remark~\ref{rem:range}).
 
 \begin{theorem}[Exact number of \(1\)-thin sets]\label{thm:one}\uses{sec:intro}
 For all \(m,n\ge0\),
 \[
  N_1(m,n)=\sum_{j=0}^{\min(m,n)}\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}.
 \]
-In particular
+A binomial coefficient is \(0\) when its lower index exceeds its upper index. In particular
 \(\log_2N_1(R,R)=-2R\log_2\rho-\tfrac12\log_2R+O(1)\), where
 \(\rho=0.35220\ldots\) is the real root of \((1-\rho)^2(1-2\rho)=\rho^2\).
 \end{theorem}
@@ -108,7 +114,8 @@ largest score at or below \(b\). An \emph{update} changes the score of one
 named cell to a given value. Two score functions are \emph{\(k\)-equivalent}
 if, after every common sequence of at most \(k\) updates, they give the same
 answer to every query. A summary is computed from \(s\) alone. The updates are
-given later, together with the query, and are not charged to the summary. It is
+given later, together with the query, and are not charged to the summary. The summary itself is not
+maintained under them. A cell may be updated more than once, and each time counts. A summary is
 correct through \(k\) updates exactly when it distinguishes inequivalent
 functions, so the space needed in the worst case is the base-two logarithm of the
 number of classes, rounded up. Let \(C^d_{k,S}(n)\) be this number.
@@ -144,38 +151,44 @@ If also \(k\to\infty\), the right side is
 \end{theorem}\uses{prop:states, thm:fixed, lem:ck, prop:upper, lem:lower}
 \ReaderPlate{8}%
 
-The last constant is \(2.6167\ldots\). In this range each score level costs as much
-as a separate binary grid.
+The last constant is \(2.6167\ldots\). In this range each score level costs, to leading
+order, as much as a separate binary grid.
 
 The root has a simple source. A \(k\)-thin set can fill a band of cells near a
 level \(x_1+\dots+x_d=\text{const}\). A cell in a full band of depth \(h\) has at most of order
 \(h^d\) predecessors there, so the depth can be of order \(k^{1/d}\). The sharp
-constant comes from letting the density vary with depth. The optimal density
-at depth \(z\) is \(1/(1+\ee^{\mu z})\). This is also the probability that \(z\) is a
+constant comes from letting the density vary with depth. The density
+\(1/(1+\ee^{\mu z})\) at depth \(z\) attains the bound. This is also the probability that \(z\) is a
 part of a random partition into distinct parts, when a partition of \(N\) has weight
-proportional to \(\ee^{-\mu N}\), as the product \(\prod_{z\ge1}(1+\ee^{-\mu z})\) shows. The difficulty in the upper bound is that the boundary is
-an arbitrary lattice path. We show that no path does better than a straight
-one, up to lower-order terms, because a certain quadratic form is positive
-semidefinite.
+proportional to \(\ee^{-\mu N}\), as the product \(\prod_{z\ge1}(1+\ee^{-\mu z})\) shows. The
+upper bound explains the coincidence. In each row of a \(k\)-thin set, the distances of the members
+from the boundary are distinct positive integers. The members whose distance reaches across a given
+column number at most \(k+1\), so the sum of all distances is at most \(k+1\) times the number of
+columns. Partitions into distinct parts with a bounded total give the constant, whatever the
+shape of the boundary. The shape matters in a second way: Corollary~\ref{cor:straight} shows that
+the boundary of a typical \(k\)-thin set is nearly straight.
 
 \paragraph{Related work.}
 With the order reversed, \(k\)-thin sets are the sets that contain no
-\((k+1)\)-fork, one element below \(k+1\) others, whether or not the others are comparable. Gerbner, Nagy, Patk\'os and
+\((k+1)\)-fork, one element below \(k+1\) others, whether or not the others are comparable. This is the poset
+\(\vee_{k+1}\), excluded as a weak subposet. Gerbner, Nagy, Patk\'os and
 Vizer~\cite[Theorem~1.5(i)]{GNPV} determine the largest size of such a set in
-\([R]^2\) for fixed \(k\), to leading order in \(R\). Passing from a bound on
-size to a bound on number goes back to Alon and Friedgut~\cite{AF}, and
+\([R]^2\) for fixed \(k\), to leading order in \(R\). Their proof charges pairs of members in a row to
+columns. The same charging bounds the sum of the distances in Proposition~\ref{prop:upper}, where we
+count the sets with a given sum. It also gives a bound on the size for all \(k\)
+(Remark~\ref{rem:size}).
+
+Passing from a bound on size to a bound on number goes back to Alon and Friedgut~\cite{AF}, and
 Klazar~\cite[Theorem~1]{Klazar} does it for matrices by merging \(2\times2\)
 blocks. Klazar and Marcus~\cite[Section~3]{KM} use such contractions in
 dimension \(d\) to bound the size of a matrix avoiding a permutation. Our upper bound in
-Theorem~\ref{thm:scores} passes from size to number by merging in the same way. A
-variant of the proof in~\cite{GNPV} gives a size bound in the plane for all \(k\): every
-\(k\)-thin \(A\subseteq[R]^2\) has \(|A|\le R\sqrt{2(k+1)}\). Indeed, if row \(i\) has \(b_i\) members, charge each of the
-\(b_i(b_i+1)/2\) pairs of members \(p\le q\) in the row to the column of \(q\). A column is
-charged at most \(k+1\) times, since the cells \(p\) lie at or below its highest member. So
-\(\sum b_i^2\le2(k+1)R\), and the Cauchy--Schwarz inequality gives the bound. The merging
-needs a bound of the same order for occupied cubes, which is Lemma~\ref{lem:boxes}(1). In the
-case \(S=1\), \(d=2\) nothing more is needed. What remains in Theorem~\ref{thm:scores} is the
-dependence on \(S\), uniform in \(k\), and the case \(d\ge3\). For \(k=0\) and \(d=2\) the classes
+Theorem~\ref{thm:scores} passes from size to number by merging in the same way. Merging needs a
+bound of the order of Remark~\ref{rem:size} for the number of occupied squares at every scale, not only
+for cells. This is Lemma~\ref{lem:boxes}(1), and for \(S=1\) and \(d=2\) nothing more is needed. The
+dependence on \(S\), uniform in \(k\), needs Lemma~\ref{lem:boxes}(2), and the case \(d\ge3\) needs the
+lemma in that dimension.
+
+For \(k=0\) and \(d=2\) the classes
 are plane partitions in an \(n\times n\times S\) box, counted by MacMahon's
 formula~\cite[Section~1]{CLP}. The points dominated by at most \(k\) others are known in
 databases as the \(k\)-skyband~\cite[Section~4.6]{Papadias}.
@@ -231,8 +244,8 @@ value after capping at \(k+1\). So \(v\) determines the top table.
 
 \emph{Equal visible parts imply equivalence.} After at most \(k\) updates let
 \(x\ge1\) be the answer at \(b\) for \(s\). If an updated cell at or below \(b\)
-attains it, both functions have that score there. Otherwise let \(a\le b\) be a minimal
-cell with score \(x\) among cells that were not updated. Every predecessor of
+attains it, both functions have that score there. Otherwise, among the cells at or below \(b\)
+that were not updated and have score \(x\), let \(a\) be minimal. Every predecessor of
 \(a\) whose original score is at least \(x\) was updated, for otherwise its
 score would exceed \(x\) or contradict minimality. There are at most \(k\) updated
 cells, so \(a\) is visible in \(s\),
@@ -267,7 +280,8 @@ which is far below the factor \(k+1\) that this argument gives.
 
 We prove Theorem~\ref{thm:scores}. By Proposition~\ref{prop:states} we must
 count the \(k\)-thin functions on \([n]^d\). The letter \(\kappa\) stands for positive
-constants that depend only on \(d\) and may change from line to line.
+constants that depend only on \(d\) and may change from line to line, small in lower bounds and large in
+upper bounds.
 
 \paragraph{Lower bound.}
 Let \(\beta=\lfloor(k+1)^{1/d}\rfloor\), so \(1\le\beta\le n\). Divide the levels
@@ -295,6 +309,7 @@ let \(s\) be a \(k\)-thin function on \([N]^d\), and let \(p\) be a power of two
 a class is \emph{occupied} if the cube contains a cell with score in the class.
 
 \begin{lemma}[Number of occupied pairs]\label{lem:boxes}\uses{sec:states, sec:order}
+Let a \(k\)-thin function on \([N]^d\), the \(p^d\) cubes and the \(\ell\) classes be as above.
 \begin{enumerate}
 \item If \(p\ge\theta\) and every class is a single score, at most
  \(\kappa\ell p^{d-1}\theta\) pairs are occupied.
@@ -361,113 +376,73 @@ this proves Theorem~\ref{thm:scores}. \qed\proves{thm:scores}\uses{prop:states, 
 Here we prove Theorem~\ref{thm:sharp}. Put \(f(z)=\ln(1+\ee^{-z})\). On
 \(z\ge0\) it is positive, decreasing and convex, and
 \[
- \int_0^\infty f(z)\dd z=\sum_{r\ge1}\frac{(-1)^{r+1}}{r^2}=\frac{\pi^2}{12}.
+ \int_0^\infty f(z)\dd z=\sum_{j\ge1}\frac{(-1)^{j+1}}{j^2}=\frac{\pi^2}{12}.
 \]
 
 \begin{proposition}[Explicit upper bound for the number of \(k\)-thin sets]\label{prop:upper}\uses{sec:intro}
-For all \(k\ge0\) and \(R\ge1\),
+For all \(k\ge0\) and \(m,n\ge1\),
 \[
- \ln\Nk(R,R)\le \pi R\sqrt{\frac{k+1}3}+\frac94R\ln2+\frac{24}{\pi^2}(k+1).
+ \ln\Nk(m,n)\le \pi\sqrt{\frac{mn(k+1)}3}+\ln\binom{m+n}m.
 \]
-\end{proposition}\uses{sec:sharp}
+\end{proposition}\uses{sec:sharp}\ReaderCites{GNPV}
 \ReaderPlate{4}%
 
 \begin{proof}
 Let \(A\) be \(k\)-thin, and let \(D\) be the set of cells at or below a member
-of \(A\). Draw cell \((i,j)\) as a unit square with lower left corner \((i,j)\).
-The upper right boundary of \(D\) is a path from \((0,R)\) to
-\((R,0)\) with \(R\) east steps \(\up\) and \(R\) south steps \(\dn\)
-(Figure~\ref{fig:hook}). There are at most \(4^R\) paths. Fix one, write its
-steps as \(1,\dots,2R\), and let \(v_i\) be the vertex after step \(i\).
+of \(A\). Draw cell \((x,y)\) as a unit square with lower left corner \((x,y)\), in column \(x\)
+and row \(y\). The upper right boundary of \(D\) is a lattice path from \((0,n)\) to \((m,0)\) with
+\(m\) steps to the right and \(n\) steps down. There are \(\binom{m+n}m\) such paths. Fix one, and
+with it \(D\). The \emph{arm} of a member \(c\) of \(A\) is the number of cells of \(D\) in the row of
+\(c\) that are not to the left of \(c\) (Figure~\ref{fig:arms}).
 
-A cell of \(D\) lies below an east step \(i\) and to the left of a south step
-\(j\) with \(i<j\), and every such pair gives a cell of \(D\). The vertices of the
-path strictly above and to the right of the cell's lower left corner are
-\(v_i,\dots,v_{j-1}\). Call their number \(h=j-i\) the \emph{hook length} of the
-cell.
+To bound the sum of the arms, count for each column the members whose arm reaches it. These are
+the members at or below the highest cell of \(D\) in that column. That cell lies at or below some
+\(a\in A\). So the members counted are \(a\) or predecessors of \(a\), and there are at most \(k+1\)
+of them. The arms therefore sum to at most \(m(k+1)\).
 
-\ReaderFigure{A boundary path from the upper left to the lower right with six east and six south steps. A dark cell lies below the east step i and to the left of the south step j. The five vertices of the path from the end of step i to the start of step j are marked.}%
+The members in one row have different arms, and the arms determine them. Hence \(A\) is given by
+\(n\) finite sets of positive integers, one for each row, with total sum at most \(m(k+1)\). For
+every \(\alpha>0\) the number of choices is at most
+\[
+ \ee^{\alpha m(k+1)}\Bigl(\prod_{r\ge1}\bigl(1+\ee^{-\alpha r}\bigr)\Bigr)^n
+ \le\exp\Bigl(\alpha m(k+1)+\frac{\pi^2n}{12\alpha}\Bigr),
+\]
+because \(\sum_{r\ge1}f(\alpha r)\le\frac1\alpha\int_0^\infty f(z)\dd z\). With
+\(\alpha=\pi\sqrt{n/(12m(k+1))}\) the two terms in the exponent are equal, and the number of
+\(k\)-thin sets with the given path is at most
+\begin{equation}\label{eq:path}
+ \exp\Bigl(\pi\sqrt{\frac{mn(k+1)}3}\,\Bigr).
+\end{equation}
+Summing over the paths proves the proposition.
+\end{proof}
+
+\ReaderFigure{A staircase region in a grid of six by six cells. Seven cells contain a number, the arm of a member. From the bottom, the rows contain 5 and 1, then 4 and 1, then 3, then 1, then 1. The two cells of the fourth column that belong to the region are dark. The arms of three members reach this column.}%
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=.62]
 \fill[black!8] (0,0)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0)--cycle;
-\fill[black!30] (1,1) rectangle (2,2);
+\fill[black!25] (3,0) rectangle (4,2);
 \draw[black!35] (0,0) grid (6,6);
 \draw[very thick] (0,6)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0);
-\foreach \x/\y in {2/4,3/4,3/3,3/2,4/2} \fill (\x,\y) circle (.13);
-\node at (1.5,4.35) {\small\(i\)};
-\node at (4.3,1.5) {\small\(j\)};
+\foreach \x/\y/\l in {1/0/5,5/0/1,0/1/4,3/1/1,0/2/3,2/3/1,0/4/1}
+ \node at (\x+.5,\y+.5) {\small\(\l\)};
 \end{tikzpicture}
-\caption{A boundary path with \(R=6\). The dark cell lies below step \(i\) and
-left of step \(j\). Its hook length is the number of marked vertices,
-\(j-i=5\).}\label{fig:hook}
+\caption{A \(3\)-thin set with \(m=n=6\). The shaded cells form \(D\), and the thick line is its boundary
+path. Each member is marked by its arm. The arms \(5\), \(4\) and \(1\)
+of the members at or below the highest dark cell reach the dark column.}\label{fig:arms}
 \end{figure}
 
-For an interior vertex \(v=(x,y)\) consider the cells \((x',y')\) with
-\(x'<x\) and \(y'<y\). If there are any, the highest one, \((x-1,y-1)\), is in
-\(D\) and so lies at or below a member \(a\) of \(A\). Each of these cells that
-belongs to \(A\) is \(a\) or a predecessor of \(a\). So there are at most
-\(K=k+1\) members of \(A\) below \(v\). Let \(\alpha>0\). Multiplying
-\(\exp(\alpha(K-|\{\text{members below }v\}|))\ge1\) over the \(2R-1\) interior
-vertices and summing over all subsets of \(D\) bounds the number of \(k\)-thin
-sets with the given path by
-\begin{equation}\label{eq:weighted}
- \ee^{\alpha K(2R-1)}\prod_{c\in D}\bigl(1+\ee^{-\alpha h(c)}\bigr).
-\end{equation}
-\ReaderPlate{5}%
+The bound~\eqref{eq:path} is the same for every path. A crooked path gains nothing, and we shall see
+in Corollary~\ref{cor:straight} that it loses.
 
-Let \(w_i=\tfrac12\) if step \(i\) is east and \(w_i=-\tfrac12\) if it is south,
-and write \(f_r=f(\alpha r)\). The logarithm of the product is
-\begin{align*}
- \sum_{i<j}f_{j-i}\bigl(\tfrac12+w_i\bigr)\bigl(\tfrac12-w_j\bigr)
- =\frac14\sum_{i<j}f_{j-i}
- +\frac12\sum_{i<j}f_{j-i}(w_i-w_j)
- -\sum_{i<j}f_{j-i}w_iw_j .
-\end{align*}
-We bound the three sums in turn.
-
-First, \(\sum_{r\ge1}f_r\le\pi^2/(12\alpha)\), so the first sum contributes at
-most \(\frac{2R}{4}\cdot\frac{\pi^2}{12\alpha}=\frac{\pi^2R}{24\alpha}\).
-
-Second, let \(F_q=\sum_{r=1}^q f_r\). The coefficient of \(w_i\) in the second
-term is \(\frac12(F_{2R-i}-F_{i-1})\), whose absolute value is at most
-\(\frac12\bigl((F_\infty-F_{2R-i})+(F_\infty-F_{i-1})\bigr)\). Since
-\(\sum_{q\ge0}(F_\infty-F_q)=\sum_{r\ge1}rf_r\) and \(f(z)\le\ee^{-z}\), the second term
-is at most
-\[
- \frac12\sum_{r\ge1}r\ee^{-\alpha r}=\frac{\ee^{-\alpha}}{2(1-\ee^{-\alpha})^2}
- \le\frac1{2\alpha^2}.
-\]
-
-Third, the matrix \((f_{|i-j|})\) is positive semidefinite. Indeed \((f_r)_{r\ge0}\) is convex and tends to \(0\) exponentially, and summation by parts
-gives
-\[
- f_r=\sum_{q\ge1}q\,(f_{q-1}-2f_q+f_{q+1})\,\max\Bigl(0,1-\frac rq\Bigr)
-\]
-with nonnegative coefficients. The number \(q\max(0,1-|i-j|/q)\) counts the common elements of the
-intervals \(\{i+1,\dots,i+q\}\) and \(\{j+1,\dots,j+q\}\), so it is an inner product of their
-indicator functions. So the third term satisfies
-\[
- -\sum_{i<j}f_{j-i}w_iw_j
- =\frac12f_0\sum_iw_i^2-\frac12\sum_{i,j}f_{|i-j|}w_iw_j
- \le\frac12\cdot\ln2\cdot\frac{2R}{4}=\frac{R\ln2}{4}.
-\]
-
-Take \(\alpha=\pi/\sqrt{48K}\). Then \(\frac{\pi^2R}{24\alpha}\) and
-\(2\alpha KR\) are both equal to \(\pi R\sqrt{K/12}\), and their sum is
-\(\pi R\sqrt{K/3}\). The second term is at most \(24K/\pi^2\). Adding \(R\ln4\) for the
-choice of path proves the proposition.
-\end{proof}
-
-The path entered only through the last two sums. The third is where a crooked
-path could have gained, and positive semidefiniteness says that it does not.
-
-For the lower bound we need a statement that is uniform in \(k\) and \(R\).
+For the lower bound we need a statement that is uniform in \(k\), \(m\) and \(n\).
 
 \begin{lemma}[Uniform lower bound for the number of \(k\)-thin sets]\label{lem:lower}\uses{sec:intro}
 For every \(\varepsilon>0\) there are \(k_0\) and \(\lambda\) such that
-\(\ln\Nk(R,R)\ge(1-\varepsilon)\pi R\sqrt{k/3}\) for all \(k\ge k_0\) and
-\(R\ge\lambda\sqrt k\).
+\[
+ \ln\Nk(m,n)\ge(1-\varepsilon)\,\pi\sqrt{mnk/3}
+\]
+whenever \(k\ge k_0\), \(mn\ge\lambda k\), \(\lambda m\le kn\) and \(\lambda n\le km\).
 \end{lemma}\uses{sec:sharp}
 \ReaderPlate{6}%
 
@@ -477,45 +452,119 @@ to the upper left of \(A'\). No member of one precedes a member of the other, so
 \begin{equation}\label{eq:super}
  \Nk(m+m',n+n')\ge\Nk(m,n)\,\Nk(m',n').
 \end{equation}
-Let \(B=\lfloor k^{3/4}\rfloor\). An integer \(R\ge B\) is a sum of integers in
-\([B,2B]\), and \(B\ge\lambda\sqrt k\) once \(k\) is large in terms of \(\lambda\).
-By~\eqref{eq:super} it suffices to prove the bound for \(\Nk(M,M)\) with
-\(\lambda\sqrt k\le M\le2k^{3/4}\). Below, \(o(1)\) denotes a quantity that is small,
-uniformly in such \(M\), when \(k\) and \(\lambda\) are large.
-
-Put \(Z=\lfloor(M\sqrt k)^{1/2}\rfloor\), so that \(Z/M=o(1)\) and \(\sqrt k/Z=o(1)\).
-Include each cell \((x,y)\) with \(x+y=M-1-z\) and \(0\le z\le Z\) independently with
-probability \(\rho_z=1/(1+\ee^{\mu z})\), and no other cell. We call these cells the band and
-\(z\) the depth. At most \(z+1\) cells of depth \(z\) lie at or below a given cell of the band, so
-the expected number of included predecessors of that cell is at most
+By symmetry let \(m\le n\). Given \(\varepsilon\), we choose in turn \(\delta>0\) small, \(U\) large in
+terms of \(\delta\), \(C\) large in terms of \(U\) and \(\delta\), and finally \(k_0\) and \(\lambda\)
+large in terms of all of these. Below, \(o(1)\) denotes a quantity that tends to \(0\) as
+\(k_0\) and \(\lambda\) grow with \(\delta\), \(U\) and \(C\) fixed, uniformly in the \(k\), \(m\) and
+\(n\) allowed by the lemma. Put
 \[
- \sum_{z\ge0}(z+1)\rho_z=\frac{\pi^2}{12\mu^2}+O\Bigl(\frac1\mu\Bigr)
- \qquad(0<\mu\le1).
+ M=\bigl\lceil C\sqrt{km/n}\,\bigr\rceil,\qquad t=\lfloor m/M\rfloor,\qquad L=\lfloor n/t\rfloor,
+ \qquad \gamma=L/M .
 \]
-Choose \(\mu=\pi(12k)^{-1/2}(1+O(k^{-1/3}))\) so that this is at most
-\(k-k^{2/3}\). By Bernstein's inequality, a given cell of the band has more than \(k\)
-included predecessors with probability at most \(\exp(-ck^{1/3})\) for an absolute \(c>0\). Only cells of
-the band can be included, and there are at most \(4k^{3/2}\) of them, so the random set is \(k\)-thin with probability
-\(1-\delta\), where \(\delta M^2=o(1)\).
+Here \(km/n\ge\lambda\), and \(m/\sqrt{km/n}=\sqrt{mn/k}\ge\sqrt\lambda\), so \(M\) and \(t\) are
+large. Hence \(tM=(1-o(1))m\), \(tL=(1-o(1))n\) and \(\gamma=(1+o(1))n/m\).
+The function \(\Nk\) is nondecreasing in each side, so~\eqref{eq:super} gives
+\(\ln\Nk(m,n)\ge t\ln\Nk(M,L)\), and it suffices to treat the
+\(M\times L\) grid.
 
-Let \(H(\rho)=-\rho\ln\rho-(1-\rho)\ln(1-\rho)\). Level \(M-1-z\) has \(M-z\)
-cells, so the entropy of the random set is at least
+Give the cell \((x,y)\) the depth \(z=L-1-\gamma x-y\), a real number. Include each cell with \(z\ge0\)
+independently with probability \(\rho(\mu z)\), where
 \[
- (M-Z)\sum_{z=0}^{Z}H(\rho_z)
- =(1+o(1))\frac M\mu\int_0^\infty H\Bigl(\frac1{1+\ee^u}\Bigr)\dd u
- =(1+o(1))\frac{\pi^2M}{6\mu}=(1+o(1))\,\pi M\sqrt{k/3}.
+ \rho(u)=\frac1{1+\ee^u},\qquad \mu=\frac{(1+\delta)\pi}{\sqrt{12\gamma k}},
 \]
-The integral is \(\pi^2/6\) because
-\(H(1/(1+\ee^u))=f(u)+u/(1+\ee^u)\) and both terms have integral \(\pi^2/12\).
+and no other cell. A cell that lies \(u\) columns to the left of a given one and \(v\) rows below it
+has depth larger by \(\gamma u+v\). So the expected number of included cells at or below a given cell
+of nonnegative depth is at most
+\[
+ \sum_{u,v\ge0}\rho\bigl(\mu(\gamma u+v)\bigr)
+ \le\frac{\pi^2}{12\gamma\mu^2}+\frac{\ln2}\mu\Bigl(1+\frac1\gamma\Bigr)+\frac12
+ =\Bigl(\frac1{(1+\delta)^2}+o(1)\Bigr)k .
+\]
+For the inequality, compare the sum with integrals. The interior terms give
+\(\iint\rho(\mu(\gamma u+v))\dd u\dd v\), where \(\int_0^\infty w\rho(w)\dd w=\int_0^\infty f=\pi^2/12\).
+The terms with exactly one of \(u\) and \(v\) equal to \(0\) give the second summand, because \(\int_0^\infty\rho=\ln2\), and the term
+\(u=v=0\) is \(\frac12\). The equality uses
+\(1/\mu=O(\sqrt{\gamma k})\) and \(\gamma=O(k/\lambda)\). By Chernoff's inequality, a given
+cell has more than \(k\) included cells at or below it with probability at most
+\(\exp(-c_\delta k)\), where \(c_\delta>0\) depends only on \(\delta\). There are
+\(ML=O(C^2k)\) cells, so the random set is \(k\)-thin with probability \(1-\eta\), where
+\(\eta ML=o(1)\).
+
+Let \(H(p)=-p\ln p-(1-p)\ln(1-p)\). Since \(H(\rho(u))=f(u)+u\rho(u)\), we have
+\(\int_0^\infty H(\rho(u))\dd u=\pi^2/6\). In a column with at least \(U/\mu+1\) cells of
+nonnegative depth, these depths are spaced by \(1\) and the least is below \(1\). As \(H(\rho(u))\) is
+decreasing for \(u\ge0\), such a column has entropy at least
+\(\frac1\mu\bigl(\int_0^UH(\rho(u))\dd u-o(1)\bigr)\). There are at most \(U/(\gamma\mu)+O(1)\) other
+columns, a proportion \(O(U/C)+o(1)\) of all \(M\). By the choice of \(U\) and \(C\), the entropy of the random set is at least
+\[
+ (1-\delta)\frac{\pi^2M}{6\mu}=\frac{1-\delta}{1+\delta}\,\pi\sqrt{MLk/3}.
+\]
 On the other hand, conditioning on whether the set is \(k\)-thin bounds the
-entropy by \(\ln2+\ln\Nk(M,M)+\delta M^2\ln2\).
+entropy by \(\ln2+\ln\Nk(M,L)+\eta ML\ln2\). Multiply by \(t\), use
+\(t\sqrt{ML}=(1-o(1))\sqrt{mn}\), and recall that \(\delta\) is small in terms of \(\varepsilon\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
-When \(k\to\infty\) and \(k=o(R^2)\), the last two terms of Proposition~\ref{prop:upper}
-are \(o(R\sqrt k)\). This gives the upper bound, and Lemma~\ref{lem:lower} gives the lower
-bound.
+Lemma~\ref{lem:lower} gives the lower bound. For the upper bound let \(m\le n\). Then
+\(\ln\binom{m+n}m\le m\ln(\ee(1+n/m))\). This is \(o(\sqrt{mnk})\), because
+\(\sqrt{mnk}=m\sqrt{kn/m}\) and \(k\to\infty\). Apply Proposition~\ref{prop:upper}. The upper bound
+needs no other condition on \(m\) and \(n\).
 \end{proof}
+
+A straight boundary runs along the line \(x/m+y/n=1\). By a vertex of a path we mean a lattice point on it.
+
+\begin{corollary}[The boundary is nearly straight]\label{cor:straight}\uses{thm:sharp, sec:sharp, prop:upper}
+Let \(k\), \(m\) and \(n\) be as in Theorem~\ref{thm:sharp}, and let \(A\) be a uniformly random
+\(k\)-thin subset of \([m]\times[n]\). For every fixed \(\varepsilon>0\), the probability that some
+vertex \((x,y)\) of its boundary path has \(|x/m+y/n-1|\ge\varepsilon\) is at most
+\[
+ \exp\Bigl(-\Bigl(\frac{\varepsilon^2}2-o(1)\Bigr)\pi\sqrt{mnk/3}\Bigr).
+\]
+\end{corollary}\uses{thm:sharp, prop:upper, eq:path}
+\ReaderPlate{5}%
+
+\begin{proof}
+Fix a path with such a vertex \((x,y)\), and let \(D\) be the set of cells below and to the left of it. The members of a
+\(k\)-thin set with this path are of three kinds. Those in columns before \(x\) and rows
+from \(y\) up lie in a box with sides \(x\) and \(n-y\). Those in columns from \(x\) on and rows below
+\(y\) lie in a box with sides \(m-x\) and \(y\). The remaining members lie in columns before \(x\) and
+rows below \(y\). If there are any, the cell \((x-1,y-1)\) is in \(D\), so it lies at or below a member
+of \(A\), and there are at most \(k+1\) of them.
+
+The argument for~\eqref{eq:path} applies in each of the two boxes, with the same bound \(k+1\) for each
+column. So the number of \(k\)-thin sets with this path is at most
+\[
+ \exp\Bigl(\pi\sqrt{\tfrac{k+1}3}\,\Bigl(\sqrt{x(n-y)}+\sqrt{(m-x)y}\,\Bigr)\Bigr)
+ \sum_{j\le k+1}\binom{mn}j .
+\]
+Write \(x/m=\cos^2\varphi\) and \(1-y/n=\cos^2\psi\) with \(\varphi,\psi\in[0,\pi/2]\). The inner
+bracket is \(\sqrt{mn}\cos(\varphi-\psi)\), and
+\(|x/m+y/n-1|=\sin(\varphi+\psi)\,|\sin(\varphi-\psi)|\). Therefore
+\(\cos(\varphi-\psi)\le\sqrt{1-\varepsilon^2}\le1-\varepsilon^2/2\). The logarithm of the last sum is at
+most \((k+1)\ln(\ee mn/(k+1))\) once \(k+1\le mn\), which is \(o(\sqrt{mnk})\) because \(k=o(mn)\). The number of paths is
+\(\exp(o(\sqrt{mnk}))\), as in the proof of Theorem~\ref{thm:sharp}. Sum over the paths and divide by
+\(\Nk(m,n)\), which Theorem~\ref{thm:sharp} bounds below.
+\end{proof}
+
+\begin{remark}[Size]\label{rem:size}\uses{prop:upper}
+Every \(k\)-thin \(A\subseteq[R]^2\) has at most \(R\sqrt{2(k+1)}\) members. If row \(i\) contains \(b_i\) of
+them, their arms are distinct and sum to at least \(b_i(b_i+1)/2\). By the proof of
+Proposition~\ref{prop:upper} all arms sum to at most \(R(k+1)\). So \(\sum b_i^2\le2R(k+1)\), and the
+Cauchy--Schwarz inequality gives the bound.
+\end{remark}\ReaderCites{GNPV}
+
+\begin{remark}[Range of Theorem~\ref{thm:sharp}]\label{rem:range}\uses{thm:sharp, prop:upper}
+Let \(k\to\infty\). By symmetry, and after passing to a subsequence, let \(m\le n\). No arm exceeds \(m\), so in the proof of Proposition~\ref{prop:upper} the
+product may stop at \(r=m\). Since \(f\) is convex,
+\[
+ \sum_{r=1}^mf(\alpha r)\le\frac1\alpha\int_{\alpha/2}^{\alpha(m+1/2)}f(z)\dd z .
+\]
+Keep \(\alpha=\pi\sqrt{n/(12m(k+1))}\). If one of the conditions of the theorem fails, then along a further
+subsequence \(n/(km)\) or \(k/(mn)\) stays above a positive constant. In the first case so does \(\alpha\).
+In the second case \(\alpha m\) is bounded. In both cases the integral
+stays below \(\pi^2/12\) by a fixed amount, and \(\ln\Nk(m,n)\) is at most a constant less than \(1\) times
+\(\pi\sqrt{mnk/3}\), up to a term of smaller order. So the formula of Theorem~\ref{thm:sharp} fails.
+\end{remark}
 
 \section{One predecessor}\label{sec:one}
 \ReaderFocus{thm:one}%
@@ -550,8 +599,7 @@ grid. Inserting empty columns and rows replaces \(u\) by \(x/(1-x)\) and \(v\) b
 \end{equation}
 In the \(j\)-th term the coefficient of \(x^my^n\) is the coefficient of
 \(x^{m-j}y^{n-j}\) in \((x+y)^j(1-x-y)^{-2j-1}\). It equals
-\(\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}\), where a binomial coefficient with lower index
-greater than its upper index is \(0\).
+\(\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}\).
 
 For the asymptotic statement let \(m=n=R\). The terms with \(j>2R/3\) vanish, and
 for the others \(\binom{2R-2j}{R-j}=4^{R-j}(\pi(R-j))^{-1/2}(1+O(1/R))\) with
@@ -573,8 +621,7 @@ Theorem~\ref{thm:one} is the first case of a general fact.
 
 \begin{theorem}[Rationality and growth rate for fixed \(k\)]\label{thm:fixed}\uses{sec:intro}
 For every fixed \(k\) the series \(G_k(x,y)=\sum_{m,n}\Nk(m,n)x^my^n\) is a
-rational function. The limit
-\(c_k=\lim_{R\to\infty}\frac1R\log_2\Nk(R,R)\) exists and equals
+rational function. The limit \(c_k\) of \(\frac1R\log_2\Nk(R,R)\) as \(R\to\infty\) exists and equals
 \(-2\log_2z_k\), where \(z_k\) is the least positive pole of \(G_k(z,z)\).
 \end{theorem}\uses{sec:one, eq:super, prop:upper}\ReaderCites{ALR}
 
@@ -587,7 +634,7 @@ lower in the same column, is at most \(k\).
 
 After some columns, list the lowest \(\min(k+1,\text{number placed})\) points by rows, and let
 \((a_1,\dots,a_j)\) be the numbers of them in their successive rows from the bottom. If
-\(k+1\) points are listed, no later point can be added in the row of the highest listed point or above
+\(k+1\) points are listed, the last row counts only its listed points, and no later point can be added in the row of the highest listed point or above
 it. Everywhere else the numbers \(a_i\) decide where points can be added, both in the rows listed and in new rows
 below, between or above them. They also determine the next list. So the composition
 \((a_1,\dots,a_j)\), of an integer at most \(k+1\), is a sufficient state, and there are
@@ -609,9 +656,7 @@ pole.
 
 Proposition~\ref{prop:upper} and Lemma~\ref{lem:lower} give
 \(c_k\ln2=(1+o(1))\pi\sqrt{k/3}\) as \(k\to\infty\). For small \(k\), solving the linear
-system of the transfer matrix exactly gives Table~\ref{tab:constants}. The denominator
-for \(k=3\) has total degree ten.
-
+system of the transfer matrix exactly gives Table~\ref{tab:constants}. 
 \begin{table}[ht]
 \centering
 \begin{tabular}{@{}cllc@{}}
@@ -621,7 +666,7 @@ for \(k=3\) has total degree ten.
 0&\(\sigma\)&2&0.428\\
 1&\(\sigma^2+\sigma\tau-\tau\)&3.01106&0.478\\
 2&\(\sigma^4+\sigma^3\tau-\sigma^2\tau-\sigma\tau-\tau^2\)&3.80390&0.505\\
-3&degree ten in \(x,y\)&4.47937&0.523\\
+3&degree ten, see \texttt{verification/README.md}&4.47937&0.523\\
 \bottomrule
 \end{tabular}
 \caption{Exact growth for small \(k\), with \(\sigma=1-x-y\) and
@@ -642,8 +687,9 @@ For every \(\varepsilon>0\) there is \(\lambda\) such that
 \end{lemma}\uses{prop:upper, lem:lower, thm:fixed}
 
 \begin{proof}
-By Proposition~\ref{prop:upper}, \(c_k\ln2\le\pi\sqrt{(k+1)/3}+\frac94\ln2\). So
-Lemma~\ref{lem:lower} gives the claim for all \(k\) above some \(k_1\). For each of the finitely many
+By Proposition~\ref{prop:upper}, \(c_k\ln2\le\pi\sqrt{(k+1)/3}+2\ln2\). So
+Lemma~\ref{lem:lower} gives the claim for all \(k\) above some \(k_1\), chosen large enough for that
+lemma to apply with equal sides. For each of the finitely many
 \(k\le k_1\) it holds for large \(m\) by the definition of \(c_k\).
 \end{proof}
 
@@ -670,14 +716,19 @@ Lemma~\ref{lem:ck}. The last statement of the theorem follows from the asymptoti
 value of \(c_k\).
 \end{proof}
 
-\section{Questions}\label{sec:questions}
+\section{Conclusion and questions}\label{sec:questions}
+
+A summary that survives \(k\) changes must know a \(k\)-thin set, and in the plane a \(k\)-thin set is
+determined by a boundary path and one partition into distinct parts for each row. When \(k\) is large, the path
+costs little. The partitions share a budget of \(k+1\) per column, and spending that budget well forces the path to be
+nearly straight. For few scores the levels do not interact, and each pays this price separately.
 
 \begin{enumerate}
 \item Does \(\pi\sqrt{(k+1)/3}-c_k\ln2\) converge as \(k\to\infty\)?
- Proposition~\ref{prop:upper} bounds it below.
+ Proposition~\ref{prop:upper} shows that it is at least \(-2\ln2\).
 \item What is the constant in Theorem~\ref{thm:scores} when \(d\ge3\), even for
- \(S=1\)? The upper bound in Section~\ref{sec:sharp} uses the boundary as a word
- in two letters, and a higher-dimensional boundary has no such description.
+ \(S=1\)? The upper bound in Section~\ref{sec:sharp} counts along the rows below a
+ lattice path, and we do not know a sharp substitute in higher dimensions.
 \item What replaces \(c_kSR\) in Theorem~\ref{thm:sharpscores} when
  \(S\sqrt{k+1}\) is comparable to \(R\)? For \(k=0\) the answer is contained in
  MacMahon's formula.
@@ -685,12 +736,15 @@ value of \(c_k\).
 
 \section*{Computation}\label{sec:computation}
 
-The entries of Table~\ref{tab:constants} were computed by an exact symbolic
-solution of the transfer system in the proof of Theorem~\ref{thm:fixed}, with
-\(2^{k+1}\) states. The resulting series agree with an exhaustive count of \(k\)-thin sets on all grids
-of side at most four. A separate row-by-row recursion confirms
-Theorem~\ref{thm:one} for \(m,n\le18\). The programs accompany the source. No other
-statement depends on them.
+Only Table~\ref{tab:constants} rests on computation. An exact symbolic solution of the transfer
+system in the proof of Theorem~\ref{thm:fixed} gives its entries, and the entry for \(k=3\) rests on
+the program alone. The series agree with an exhaustive count of \(k\)-thin sets on all grids of side at most
+four. A separate row-by-row recursion confirms Theorem~\ref{thm:one} for \(m,n\le18\). The file
+\href{https://github.com/tavisrudd/edit-robust-summaries/blob/main/verification/README.md}{\texttt{verification/README.md}}
+gives the details. To replay the table, run \texttt{python3 verification/transfer.py 3}. The SHA-256 of
+\texttt{verification/SHA256SUMS} is
+
+{\small\noindent\texttt{4dd9e8d735b4a55109311ad5b010f69916be9e84366225035c7f1ed666561657}\par}
 
 \input{disclosure}
 

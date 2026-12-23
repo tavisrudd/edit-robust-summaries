@@ -24,7 +24,13 @@
   {The number of positions along each axis of the grid $[n]^d$. In the rectangle $[m]\times[n]$ it is the second side.}
   {}
   {sec:intro}
+\ReaderSymbol{paper-start}{m}
+  {First side}{Nonnegative integer}
+  {The first side of the rectangle $[m]\times[n]$.}
+  {}
+  {sec:intro}
 % sec:intro
+\ReaderUse{sec:intro}{paper-start}{m}
 \ReaderSymbol{sec:intro}{h}
   {Band depth}{Positive integer}
   {The number of consecutive levels $x_1+\dots+x_d=\text{const}$ in a full band of cells.}
@@ -38,11 +44,6 @@
 \ReaderSymbol{sec:intro}{[n]}
   {Coordinate range}{Finite set}
   {The set $\{0,\dots,n-1\}$.}
-  {}
-  {sec:intro}
-\ReaderSymbol{sec:intro}{m}
-  {First side}{Nonnegative integer}
-  {The first side of the rectangle $[m]\times[n]$.}
   {}
   {sec:intro}
 \ReaderSymbol{sec:intro}{b}
@@ -93,11 +94,6 @@
   {The limit $c_k=\lim_{R\to\infty}\frac1R\log_2N_k(R,R)$, which exists for every fixed $k$.}
   {}
   {sec:intro}
-\ReaderSymbol{sec:intro}{b_i}
-  {Row occupancy}{Count}
-  {The number of members of $A$ in row $i$ of the grid $[R]^2$.}
-  {}
-  {sec:intro}
 \ReaderSymbol{sec:intro}{\mu}
   {Depth penalty}{Positive real number}
   {The positive parameter of the density $1/(1+e^{\mu z})$ at depth $z$ of a band.}
@@ -106,6 +102,16 @@
 \ReaderSymbol{sec:intro}{z}
   {Depth in a band}{Nonnegative integer}
   {The depth of a cell in a band, that is, the number of levels by which it lies below the highest level of the band. In the comparison with partitions, a possible part $z\ge1$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{j}
+  {Summation index}{Nonnegative integer}
+  {The index of a finite sum of binomial coefficients.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{a}
+  {Member of a set}{Grid point}
+  {A cell of the grid, usually a member of $A$. A predecessor of $a$ is a cell $b<a$.}
   {}
   {sec:intro}
 % sec:states
@@ -185,7 +191,11 @@
 \ReaderUse{sec:order}{paper-start}{d}
 \ReaderUse{sec:order}{paper-start}{S}
 \ReaderUse{sec:order}{paper-start}{n}
-\ReaderUse{sec:order}{sec:intro}{s}
+\ReaderSymbol{sec:order}{s}
+  {Counted function}{Score function}
+  {A $k$-thin function on $[N]^d$ with values in $\{0,\dots,S\}$.}
+  {}
+  {sec:order}
 \ReaderUse{sec:order}{sec:intro}{[n]}
 \ReaderSymbol{sec:order}{\kappa}
   {Dimension constant}{Positive constant}
@@ -238,16 +248,27 @@
   {}
   {sec:order}
 % sec:sharp
-\ReaderSymbol{proof-lem:lower}{z}
-  {Depth of a cell}{Nonnegative integer}
-  {The depth of a cell $(x,y)$ is the number $z$ with $x+y=M-1-z$. The band consists of the cells with $0\le z\le Z$.}
+\ReaderSymbol{sec:sharp}{j}
+  {Series index}{Positive integer}
+  {The index of the alternating series for the integral of $f$.}
+  {}
+  {sec:sharp}
+\ReaderSymbol{proof-lem:lower}{w}
+  {Integration variable}{Nonnegative real number}
+  {The variable of the integral of $w\rho(w)$.}
   {}
   {lem:lower}
-\ReaderUse{sec:sharp}{paper-start}{k}
 \ReaderUse{sec:sharp}{paper-start}{R}
-\ReaderUse{sec:sharp}{sec:intro}{N_k}
-\ReaderUse{sec:sharp}{sec:intro}{m}
-\ReaderUse{sec:sharp}{paper-start}{n}
+\ReaderSymbol{sec:sharp}{b_i}
+  {Row occupancy}{Count}
+  {The number of members of $A$ in row $i$ of the grid $[R]^2$.}
+  {}
+  {rem:size}
+\ReaderSymbol{sec:sharp}{z}
+  {Real argument}{Nonnegative real number}
+  {The argument of the function $f$ and the variable of its integral.}
+  {}
+  {sec:sharp}
 \ReaderSymbol{sec:sharp}{f}
   {Logarithmic weight}{Function}
   {The function $f(z)=\ln(1+e^{-z})$. On $z\ge0$ it is positive, decreasing and convex.}
@@ -255,101 +276,150 @@
   {sec:sharp}
 \ReaderDetail{sec:sharp}{f}{fact}
   {Its integral over $z\ge0$ is $\pi^2/12$.}
+\ReaderSymbol{sec:sharp}{A}
+  {Thin set}{Grid subset}
+  {A $k$-thin subset of $[m]\times[n]$. In the corollary it is chosen uniformly at random.}
+  {}
+  {prop:upper}
+\ReaderSymbol{proof-prop:upper}{c}
+  {Member}{Grid point}
+  {A member of $A$. Its arm is the number of cells of $D$ in its row that are not to its left.}
+  {}
+  {prop:upper}
+\ReaderSymbol{proof-prop:upper}{a}
+  {Member above the top cell}{Grid point}
+  {A member of $A$ at or above the highest cell of $D$ in the column under consideration.}
+  {}
+  {prop:upper}
+\ReaderSymbol{sec:sharp}{\alpha}
+  {Exponential weight}{Positive real number}
+  {A positive parameter. The upper bound and the remark on its range take $\alpha=\pi\sqrt{n/(12m(k+1))}$.}
+  {}
+  {prop:upper}
+\ReaderSymbol{sec:sharp}{r}
+  {Possible arm}{Positive integer}
+  {A positive integer that may occur as an arm in a row, at most once.}
+  {}
+  {prop:upper}
+\ReaderSymbol{sec:sharp}{\lambda}
+  {Minimum scale}{Positive constant}
+  {A constant that depends on $\varepsilon$. It bounds $mn/k$, $kn/m$ and $km/n$ from below.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{k_0}
+  {Budget threshold}{Integer}
+  {A constant that depends on $\varepsilon$. The lower bound holds for $k\ge k_0$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{sec:sharp}{\varepsilon}
+  {Tolerance}{Positive real number}
+  {Any positive number. In the lemma it is the relative loss in the lower bound. In the corollary it is a lower bound for $|x/m+y/n-1|$ at some vertex of the boundary path.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{C}
+  {Block constant}{Large constant}
+  {A constant that sets the size of the blocks. It is large in terms of $U$ and $\delta$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{\delta}
+  {Margin}{Small positive constant}
+  {A small constant. It enters $\mu$ and leaves room below the bound $k$ for the expected number of predecessors.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{M}
+  {Block width}{Positive integer}
+  {The number $M=\lceil C\sqrt{km/n}\,\rceil$ of columns of a block.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{t}
+  {Number of blocks}{Positive integer}
+  {The number $t=\lfloor m/M\rfloor$ of blocks placed from the upper left to the lower right.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{L}
+  {Block height}{Positive integer}
+  {The number $L=\lfloor n/t\rfloor$ of rows of a block.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{\gamma}
+  {Block ratio}{Positive real number}
+  {The ratio $\gamma=L/M$ of the sides of a block. It is asymptotic to $n/m$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{z}
+  {Depth of a cell}{Real number}
+  {The depth $z=L-1-\gamma x-y$ of the cell $(x,y)$ of a block. Only cells with $z\ge0$ can be included.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{\rho}
+  {Density}{Function}
+  {The function $\rho(u)=1/(1+e^u)$. A cell of depth $z\ge0$ is included with probability $\rho(\mu z)$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{\mu}
+  {Depth penalty}{Positive real number}
+  {The number $\mu=(1+\delta)\pi/\sqrt{12\gamma k}$. It sets how fast the density decays with depth.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{u}
+  {Column difference}{Nonnegative integer}
+  {The number of columns by which one cell lies to the left of another. In the integrals and in $\rho(u)$, a real variable.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{v}
+  {Row difference}{Nonnegative integer}
+  {The number of rows by which one cell lies below another. In the integral, a real variable.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{c_\delta}
+  {Tail constant}{Positive real number}
+  {A constant that depends only on $\delta$. It occurs in the bound $\exp(-c_\delta k)$ for the probability that a given cell has too many included cells at or below it.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{\eta}
+  {Failure probability}{Probability}
+  {The probability that the random set is not $k$-thin.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{H}
+  {Binary entropy}{Function}
+  {The entropy function $H(p)=-p\ln p-(1-p)\ln(1-p)$ in natural units.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{p}
+  {Probability}{Probability}
+  {The argument of the entropy function $H$.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-lem:lower}{U}
+  {Depth cutoff}{Positive real number}
+  {A cutoff for the scaled depth $\mu z$. Columns with fewer than $U/\mu+1$ cells of nonnegative depth are discarded in the entropy estimate.}
+  {}
+  {lem:lower}
+\ReaderSymbol{proof-cor:straight}{\varphi}
+  {Horizontal angle}{Angle}
+  {The number in $[0,\pi/2]$ with $x/m=\cos^2\varphi$.}
+  {}
+  {cor:straight}
+\ReaderSymbol{proof-cor:straight}{\psi}
+  {Vertical angle}{Angle}
+  {The number in $[0,\pi/2]$ with $1-y/n=\cos^2\psi$.}
+  {}
+  {cor:straight}
+\ReaderSymbol{proof-cor:straight}{j}
+  {Number of remaining members}{Integer}
+  {The number of members in columns before $x$ and rows below $y$. It is at most $k+1$.}
+  {}
+  {cor:straight}
+\ReaderUse{sec:sharp}{paper-start}{k}
+\ReaderUse{sec:sharp}{sec:intro}{N_k}
+\ReaderUse{sec:sharp}{paper-start}{m}
+\ReaderUse{sec:sharp}{paper-start}{n}
 \ReaderSymbol{sec:sharp}{D}
   {Downward closure}{Grid subset}
   {The set of cells at or below a member of $A$.}
   {}
   {prop:upper}
-\ReaderSymbol{sec:sharp}{v}
-  {Boundary vertex}{Lattice point}
-  {A lattice point on the upper right boundary of $D$. The vertex $v_i$ comes after step $i$ on the path from $(0,R)$ to $(R,0)$.}
-  {}
-  {prop:upper}
-\ReaderAlias{sec:sharp}{v}{v_i}
-\ReaderSymbol{sec:sharp}{h}
-  {Hook length}{Vertex count}
-  {For a cell of $D$ below the east step $i$ and to the left of the south step $j$, the number $h=j-i$. It counts the vertices of the path strictly above and to the right of the lower left corner of the cell.}
-  {}
-  {prop:upper}
-\ReaderAlias{sec:sharp}{h}{h(c)}
-\ReaderSymbol{sec:sharp}{K}
-  {Local capacity}{Integer}
-  {The number $K=k+1$. At most $K$ members of $A$ lie strictly below an interior vertex in both coordinates.}
-  {}
-  {prop:upper}
-\ReaderSymbol{sec:sharp}{\alpha}
-  {Exponential weight}{Positive real number}
-  {A positive parameter. The proof finally takes $\alpha=\pi/\sqrt{48K}$.}
-  {}
-  {prop:upper}
-\ReaderSymbol{sec:sharp}{w_i}
-  {Signed step}{Real number}
-  {The number $\frac12$ if step $i$ of the path is east and $-\frac12$ if it is south.}
-  {}
-  {prop:upper}
-\ReaderAlias{sec:sharp}{w_i}{w_j}
-\ReaderSymbol{sec:sharp}{f_r}
-  {Sampled weight}{Positive real number}
-  {The value $f_r=f(\alpha r)$ for an integer $r\ge0$.}
-  {}
-  {prop:upper}
-\ReaderAlias{sec:sharp}{f_r}{f_{j-i}, f_{|i-j|}, f_0, f_q, f_{q-1}, f_{q+1}}
-\ReaderSymbol{sec:sharp}{F_q}
-  {Cumulative weight}{Partial sum}
-  {The sum $F_q=\sum_{r=1}^qf_r$. The index $\infty$ stands for the sum of the whole series.}
-  {}
-  {prop:upper}
-\ReaderAlias{sec:sharp}{F_q}{F_{2R-i}, F_{i-1}, F_\infty}
-\ReaderSymbol{sec:sharp}{\lambda}
-  {Minimum scale}{Positive constant}
-  {A constant that depends on $\varepsilon$. The lower bound holds for $R\ge\lambda\sqrt k$ and $k\ge k_0$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{k_0}
-  {Budget threshold}{Integer}
-  {A constant that depends on $\varepsilon$. The lower bound holds for $k\ge k_0$ and $R\ge\lambda\sqrt k$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{B}
-  {Block scale}{Integer}
-  {The integer $B=\lfloor k^{3/4}\rfloor$. A side $R\ge B$ is a sum of integers between $B$ and $2B$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{M}
-  {Local square side}{Integer}
-  {The side of a square grid with $\lambda\sqrt k\le M\le2k^{3/4}$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{Z}
-  {Depth cutoff}{Integer}
-  {The largest depth in the band, $Z=\lfloor(M\sqrt k)^{1/2}\rfloor$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{\rho_z}
-  {Inclusion probability}{Probability}
-  {The probability $\rho_z=1/(1+e^{\mu z})$ with which each cell at depth $z$ of the band is included, independently of the others.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{\mu}
-  {Depth penalty}{Positive parameter}
-  {A positive parameter, $\mu=\pi(12k)^{-1/2}(1+O(k^{-1/3}))$, chosen so that the expected number of included predecessors of a cell is at most $k-k^{2/3}$.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{\delta}
-  {Failure probability}{Probability}
-  {The probability that the random set is not $k$-thin.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{H}
-  {Binary entropy}{Function}
-  {The entropy function $H(\rho)=-\rho\ln\rho-(1-\rho)\ln(1-\rho)$ in natural units.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{\rho}
-  {Probability}{Probability}
-  {The argument of the entropy function $H$, a probability.}
-  {}
-  {lem:lower}
 % sec:one
 \ReaderSymbol{sec:one}{A}
   {One-predecessor set}{Grid subset}
@@ -358,9 +428,13 @@
   {sec:one}
 \ReaderUse{sec:one}{paper-start}{R}
 \ReaderUse{sec:one}{paper-start}{n}
-\ReaderUse{sec:one}{sec:intro}{m}
+\ReaderUse{sec:one}{paper-start}{m}
 \ReaderUse{sec:one}{sec:intro}{N_1}
-\ReaderUse{sec:one}{sec:intro}{\rho}
+\ReaderSymbol{sec:one}{\rho}
+  {Growth root}{Real number}
+  {The only real root $0.35220\ldots$ of $(1-\rho)^2(1-2\rho)=\rho^2$. Before the root is named in the asymptotic part of the proof, the variable of the polynomial with $x=2\rho$.}
+  {}
+  {thm:one}
 \ReaderSymbol{sec:one}{p}
   {Upper members}{Count}
   {The number $p\ge0$ of upper members of a star. A star is a lower cell, its centre, with the members above it, which are pairwise incomparable.}
@@ -407,7 +481,11 @@
   {}
   {eq:gf}
 % sec:fixed
-\ReaderUse{sec:fixed}{sec:one}{x}
+\ReaderSymbol{sec:fixed}{x}
+  {Column marker}{Formal variable}
+  {The formal variable whose exponent is the number $m$ of all columns.}
+  {}
+  {thm:fixed}
 \ReaderSymbol{sec:fixed}{z}
   {Common series variable}{Formal variable}
   {The formal variable of the series $G_k(z,z)$. The exponent of $z$ is the sum of the two sides.}
@@ -416,7 +494,7 @@
 \ReaderUse{sec:fixed}{paper-start}{k}
 \ReaderUse{sec:fixed}{paper-start}{R}
 \ReaderUse{sec:fixed}{paper-start}{n}
-\ReaderUse{sec:fixed}{sec:intro}{m}
+\ReaderUse{sec:fixed}{paper-start}{m}
 \ReaderUse{sec:fixed}{sec:intro}{N_k}
 \ReaderUse{sec:fixed}{sec:intro}{c_k}
 \ReaderUse{sec:fixed}{sec:one}{u}
@@ -460,7 +538,11 @@
 \ReaderUse{sec:few}{paper-start}{S}
 \ReaderUse{sec:few}{sec:intro}{c_k}
 \ReaderUse{sec:few}{sec:intro}{N_k}
-\ReaderUse{sec:few}{sec:intro}{s}
+\ReaderSymbol{sec:few}{s}
+  {Counted function}{Score function}
+  {A $k$-thin function on $[R]^2$ with values in $\{0,\dots,S\}$.}
+  {}
+  {thm:sharpscores}
 \ReaderUse{sec:few}{sec:intro}{C^2_{k,S}(R)}
 \ReaderUse{sec:few}{sec:states}{A_t}
 \ReaderSymbol{sec:few}{\lambda}
@@ -503,45 +585,7 @@
 % sec:computation
 \ReaderUse{sec:computation}{paper-start}{k}
 \ReaderUse{sec:computation}{paper-start}{n}
-\ReaderUse{sec:computation}{sec:intro}{m}
-
-% Local indices in the boundary-path proof.
-\ReaderAlias{sec:sharp}{v}{v_{j-1}}
-\ReaderSymbol{sec:sharp}{\varepsilon}
-  {Relative loss}{Positive real number}
-  {Any positive number. The constants $k_0$ and $\lambda$ depend on it.}
-  {}
-  {lem:lower}
-\ReaderSymbol{sec:sharp}{A}
-  {Thin set}{Grid subset}
-  {A $k$-thin set of cells in the plane. In the upper bound it is a subset of $[R]\times[R]$. In the inequality for placing two sets side by side it is a subset of $[m]\times[n]$.}
-  {}
-  {prop:upper}
-\ReaderSymbol{proof-prop:upper}{i}
-  {First step index}{Path index}
-  {The number of a step of the path, from $1$ to $2R$. In a pair $i<j$ it is the earlier step.}
-  {}
-  {prop:upper}
-\ReaderSymbol{proof-prop:upper}{j}
-  {Second step index}{Path index}
-  {The number of a step of the path, from $1$ to $2R$. In a pair $i<j$ it is the later step.}
-  {}
-  {prop:upper}
-\ReaderSymbol{proof-prop:upper}{r}
-  {Step separation}{Nonnegative integer}
-  {A difference $r=j-i$ of step numbers, or the index of the sequence $f_r$.}
-  {}
-  {prop:upper}
-\ReaderSymbol{proof-prop:upper}{q}
-  {Summation index}{Integer}
-  {The last index of the sum $F_q$. In the formula from summation by parts, the length of the intervals $\{i+1,\dots,i+q\}$ and $\{j+1,\dots,j+q\}$.}
-  {}
-  {prop:upper}
-\ReaderSymbol{proof-prop:upper}{(i,j)}
-  {Cell coordinates}{Grid point}
-  {A cell of the grid, drawn as the unit square with lower left corner $(i,j)$. Later in the proof $i$ and $j$ number steps of the path.}
-  {}
-  {prop:upper}
+\ReaderUse{sec:computation}{paper-start}{m}
 
 \ReaderSymbol{sec:intro}{N}{Size of a partition}{Nonnegative integer}
   {The sum of the distinct positive parts of a partition in the weighted partition model.}
@@ -552,21 +596,12 @@
 \ReaderSymbol{sec:order}{e}{Refinement exponent}{Integer}
   {Each occupied pair at one stage splits into $2^e$ pairs at the next.}
   {}{sec:order}
-\ReaderSymbol{sec:sharp}{\up}{East step}{Unit step}
-  {A step one unit to the right on the upper right boundary of $D$.}
-  {}{sec:sharp}
-\ReaderSymbol{sec:sharp}{\dn}{South step}{Unit step}
-  {A step one unit down on the upper right boundary of $D$.}
-  {}{sec:sharp}
 \ReaderSymbol{sec:sharp}{x}{Horizontal coordinate}{Integer}
   {The first coordinate of a boundary vertex or a grid cell in the plane.}
   {}{sec:sharp}
 \ReaderSymbol{sec:sharp}{y}{Vertical coordinate}{Integer}
   {The second coordinate of a boundary vertex or a grid cell in the plane.}
   {}{sec:sharp}
-\ReaderSymbol{proof-lem:lower}{c}{Tail bound constant}{Positive real number}
-  {An absolute constant in the upper bound $\exp(-ck^{1/3})$ for the probability that a given band cell has more than $k$ included predecessors.}
-  {}{proof-lem:lower}
 \ReaderSymbol{sec:few}{k_1}{Cutoff for the large budget estimate}{Integer}
   {A fixed cutoff above which the lower estimate follows from the large $k$ comparison. The finitely many smaller budgets and the cutoff itself are handled separately.}
   {}{sec:few}
