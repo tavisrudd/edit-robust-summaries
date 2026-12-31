@@ -3,8 +3,9 @@ export FORCE_SOURCE_DATE = 1
 SHELL := /bin/bash
 .PHONY: check update typeset guide
 
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
 check update:
-	nix develop 'path:.#manuscript-pdf' --command $(MAKE) typeset guide ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) typeset guide ACTION=$@
 
 typeset:
 	@sha256sum --quiet -c verification/SHA256SUMS
