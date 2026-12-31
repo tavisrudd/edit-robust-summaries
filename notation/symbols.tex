@@ -258,10 +258,9 @@
   {The variable of the integral of $w\rho(w)$.}
   {}
   {lem:lower}
-\ReaderUse{sec:sharp}{paper-start}{R}
 \ReaderSymbol{sec:sharp}{b_i}
   {Row occupancy}{Count}
-  {The number of members of $A$ in row $i$ of the grid $[R]^2$.}
+  {The number of members of $A$ in row $i$ of the grid $[m]\times[n]$.}
   {}
   {rem:size}
 \ReaderSymbol{sec:sharp}{z}
@@ -278,7 +277,7 @@
   {Its integral over $z\ge0$ is $\pi^2/12$.}
 \ReaderSymbol{sec:sharp}{A}
   {Thin set}{Grid subset}
-  {A $k$-thin subset of $[m]\times[n]$. In the corollary it is chosen uniformly at random.}
+  {A $k$-thin subset of $[m]\times[n]$. In each corollary it is chosen uniformly at random.}
   {}
   {prop:upper}
 \ReaderSymbol{proof-prop:upper}{c}
@@ -293,7 +292,7 @@
   {prop:upper}
 \ReaderSymbol{sec:sharp}{\alpha}
   {Exponential weight}{Positive real number}
-  {A positive parameter. The upper bound and the remark on its range take $\alpha=\pi\sqrt{n/(12m(k+1))}$.}
+  {A positive parameter. The upper bound and the remark on its range take $\alpha=\pi\sqrt{n/(12m(k+1))}$. The weighted upper bound in the proof on the typical size takes $\alpha=\sqrt{I(\theta)n/(m(k+1))}$.}
   {}
   {prop:upper}
 \ReaderSymbol{sec:sharp}{r}
@@ -308,12 +307,12 @@
   {lem:lower}
 \ReaderSymbol{sec:sharp}{k_0}
   {Budget threshold}{Integer}
-  {A constant that depends on $\varepsilon$. The lower bound holds for $k\ge k_0$.}
+  {A constant that depends on $\varepsilon$. The lower bound holds for $k\ge k_0$ when $mn\ge\lambda k$, $\lambda m\le kn$ and $\lambda n\le km$.}
   {}
   {lem:lower}
 \ReaderSymbol{sec:sharp}{\varepsilon}
   {Tolerance}{Positive real number}
-  {Any positive number. In the lemma it is the relative loss in the lower bound. In the corollary it is a lower bound for $|x/m+y/n-1|$ at some vertex of the boundary path.}
+  {Any positive number. In the lemma it is the relative loss in the lower bound. In the corollary on the boundary it is a lower bound for $|x/m+y/n-1|$ at some vertex of the boundary path. In the corollary on size it is a lower bound for the deviation of $|A|$ from its typical value, in units of $\sqrt{mnk}$.}
   {}
   {lem:lower}
 \ReaderSymbol{proof-lem:lower}{C}
@@ -411,6 +410,82 @@
   {The number of members in columns before $x$ and rows below $y$. It is at most $k+1$.}
   {}
   {cor:straight}
+\ReaderSymbol{cor:size}{\nu}
+  {Typical size constant}{Positive real number}
+  {The number $\nu=2\sqrt3\ln2/\pi=0.7643\ldots$. A typical $k$-thin subset of $[m]\times[n]$ has $(\nu+o(1))\sqrt{mnk}$ members.}
+  {}
+  {cor:size}
+\ReaderSymbol{cor:size}{c_\varepsilon}
+  {Rate constant}{Positive real number}
+  {A positive constant that depends only on $\varepsilon$. It bounds from below the exponential rate at which large deviations of the size become unlikely.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{\nu}
+  {Typical size constant}{Positive real number}
+  {The number $\nu=2\sqrt3\ln2/\pi$. It equals $\Lambda^\prime(0)$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{\theta}
+  {Weight parameter}{Real number}
+  {A real number. Each member of a set has the weight $e^\theta$, so a set $A$ has the weight $e^{\theta|A|}$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{Z}
+  {Weighted count}{Function}
+  {The sum $Z(\theta)=\sum_Ae^{\theta|A|}$ over the $k$-thin subsets $A$ of $[m]\times[n]$. In particular $Z(0)=N_k(m,n)$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{Z_{M,L}}
+  {Weighted count of a block}{Function}
+  {The same sum as $Z(\theta)$, over the $k$-thin subsets of the $M\times L$ grid.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{I}
+  {Weighted integral}{Function}
+  {The integral $I(\theta)=\int_0^\infty\ln(1+e^{\theta-z})\,dz$. At $0$ it equals $\pi^2/12$, and its derivative there is $\ln2$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{z}
+  {Variable or depth}{Nonnegative real number}
+  {The variable of the integral $I(\theta)$. In the product $\mu z$, the depth of a cell of a block, as in Lemma~\ref{lem:lower}.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{\rho}
+  {Density}{Function}
+  {The function $\rho(u)=1/(1+e^{u-\theta})$. A cell of depth $z\ge0$ is included with probability $\rho(\mu z)$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{\mu}
+  {Depth penalty}{Positive real number}
+  {The number $\mu=(1+\delta)\sqrt{I(\theta)/(\gamma k)}$. It sets how fast the density decays with depth.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{u}
+  {Scaled depth}{Nonnegative real number}
+  {The scaled depth $u=\mu z$ of a cell, and the variable of the integrals of $u\rho(u)$ and $g(u)$.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{g}
+  {Contribution of a cell}{Function}
+  {The function $g(u)=H(\rho(u))+\theta\rho(u)$, the entropy of a cell of scaled depth $u$ plus $\theta$ times its probability of being included.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{\Lambda}
+  {Growth exponent}{Function}
+  {The function $\Lambda(\theta)=2\sqrt{I(\theta)}-2\sqrt{I(0)}$. It gives $\ln\mathbb E\,e^{\theta|A|}$ in units of $\sqrt{mnk}$, to leading order.}
+  {}
+  {cor:size}
+\ReaderSymbol{proof-cor:size}{s}
+  {Largest size}{Positive integer}
+  {The largest number of members of a $k$-thin subset of $[m]\times[n]$.}
+  {}
+  {cor:size}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{M}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{L}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{\gamma}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{\delta}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{\eta}
+\ReaderUse{proof-cor:size}{proof-lem:lower}{H}
 \ReaderUse{sec:sharp}{paper-start}{k}
 \ReaderUse{sec:sharp}{sec:intro}{N_k}
 \ReaderUse{sec:sharp}{paper-start}{m}
@@ -588,7 +663,7 @@
 \ReaderUse{sec:computation}{paper-start}{m}
 
 \ReaderSymbol{sec:intro}{N}{Size of a partition}{Nonnegative integer}
-  {The sum of the distinct positive parts of a partition in the weighted partition model.}
+  {The sum of the parts of a partition into distinct positive parts.}
   {}{sec:intro}
 \ReaderSymbol{sec:intro}{\ell}{Permutation length}{Integer}
   {The length of a permutation in the related counting problem, with $\ell\ge k$.}

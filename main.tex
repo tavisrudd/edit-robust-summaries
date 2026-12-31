@@ -166,7 +166,9 @@ from the boundary are distinct positive integers. The members whose distance rea
 column number at most \(k+1\), so the sum of all distances is at most \(k+1\) times the number of
 columns. Partitions into distinct parts with a bounded total give the constant, whatever the
 shape of the boundary. The shape matters in a second way: Corollary~\ref{cor:straight} shows that
-the boundary of a typical \(k\)-thin set is nearly straight.
+the boundary of a typical \(k\)-thin set is nearly straight. Such a set has
+\((2\sqrt3\ln2/\pi+o(1))\sqrt{mnk}\) members, about \(54\) percent of the largest possible number
+(Corollary~\ref{cor:size}).
 
 \paragraph{Related work.}
 With the order reversed, \(k\)-thin sets are the sets that contain no
@@ -176,7 +178,10 @@ Vizer~\cite[Theorem~1.5(i)]{GNPV} determine the largest size of such a set in
 \([R]^2\) for fixed \(k\), to leading order in \(R\). Their proof charges pairs of members in a row to
 columns. The same charging bounds the sum of the distances in Proposition~\ref{prop:upper}, where we
 count the sets with a given sum. It also gives a bound on the size for all \(k\)
-(Remark~\ref{rem:size}).
+(Remark~\ref{rem:size}). Corollary~\ref{cor:size} extends the leading term of the largest size to
+rectangles and to \(k\) growing with the grid. Its constant for the typical size is that of
+Erd\H{o}s and Lehner~\cite[Theorem~3.2]{EL}: almost all partitions of \(N\) into distinct parts have
+\((2\sqrt3\ln2/\pi+o(1))\sqrt N\) parts.
 
 Passing from a bound on size to a bound on number goes back to Alon and Friedgut~\cite{AF}, and
 Klazar~\cite[Theorem~1]{Klazar} does it for matrices by merging \(2\times2\)
@@ -239,8 +244,10 @@ elements has at most \(k\) predecessors in \(A_t\).
 
 \emph{Equal visible parts imply equal top tables.} The top table of \(s\) is the same
 information as the capped counts \(C_t(b)=\min(k+1,|\{c\le b:s(c)\ge t\}|)\) for all \(b\)
-and \(t\). By~\eqref{eq:first}, the number of cells \(c\le b\) with \(v(c)\ge t\) gives the same
-value after capping at \(k+1\). So \(v\) determines the top table.
+and \(t\). The set \(\{c:v(c)\ge t\}\) contains \(M_t\) and is contained in \(A_t\). By~\eqref{eq:first},
+\(M_t\) already has \(\min(k+1,|\{c\in A_t:c\le b\}|)\) members at or below \(b\). So the number of
+cells \(c\le b\) with \(v(c)\ge t\), capped at \(k+1\), is \(C_t(b)\), and \(v\) determines the top
+table.
 
 \emph{Equal visible parts imply equivalence.} After at most \(k\) updates let
 \(x\ge1\) be the answer at \(b\) for \(s\). If an updated cell at or below \(b\)
@@ -500,7 +507,8 @@ columns, a proportion \(O(U/C)+o(1)\) of all \(M\). By the choice of \(U\) and \
  (1-\delta)\frac{\pi^2M}{6\mu}=\frac{1-\delta}{1+\delta}\,\pi\sqrt{MLk/3}.
 \]
 On the other hand, conditioning on whether the set is \(k\)-thin bounds the
-entropy by \(\ln2+\ln\Nk(M,L)+\eta ML\ln2\). Multiply by \(t\), use
+entropy by \(\ln2+\ln\Nk(M,L)+\eta ML\ln2\). Multiply by \(t\). The additive terms contribute
+\(O(t)\), and \(t\le m/M\le\sqrt{mn/k}/C\), which is \(o(\sqrt{mnk})\). Use
 \(t\sqrt{ML}=(1-o(1))\sqrt{mn}\), and recall that \(\delta\) is small in terms of \(\varepsilon\).
 \end{proof}
 
@@ -546,12 +554,74 @@ most \((k+1)\ln(\ee mn/(k+1))\) once \(k+1\le mn\), which is \(o(\sqrt{mnk})\) b
 \(\Nk(m,n)\), which Theorem~\ref{thm:sharp} bounds below.
 \end{proof}
 
-\begin{remark}[Size]\label{rem:size}\uses{prop:upper}
-Every \(k\)-thin \(A\subseteq[R]^2\) has at most \(R\sqrt{2(k+1)}\) members. If row \(i\) contains \(b_i\) of
+\begin{remark}[Largest size]\label{rem:size}\uses{prop:upper}
+Every \(k\)-thin \(A\subseteq[m]\times[n]\) has at most \(\sqrt{2mn(k+1)}\) members. If row \(i\) contains \(b_i\) of
 them, their arms are distinct and sum to at least \(b_i(b_i+1)/2\). By the proof of
-Proposition~\ref{prop:upper} all arms sum to at most \(R(k+1)\). So \(\sum b_i^2\le2R(k+1)\), and the
+Proposition~\ref{prop:upper} all arms sum to at most \(m(k+1)\). So \(\sum b_i^2\le2m(k+1)\), and the
 Cauchy--Schwarz inequality gives the bound.
 \end{remark}\ReaderCites{GNPV}
+
+\begin{corollary}[Size of a typical \(k\)-thin set]\label{cor:size}\uses{thm:sharp}
+Let \(k\), \(m\) and \(n\) be as in Theorem~\ref{thm:sharp}, let \(A\) be a uniformly random
+\(k\)-thin subset of \([m]\times[n]\), and put \(\nu=2\sqrt3\ln2/\pi=0.7643\ldots\). For every
+fixed \(\varepsilon>0\) there is \(c_\varepsilon>0\) such that
+\[
+ \Pr\Bigl(\bigl||A|-\nu\sqrt{mnk}\bigr|\ge\varepsilon\sqrt{mnk}\Bigr)
+ \le\exp\bigl(-(c_\varepsilon-o(1))\sqrt{mnk}\bigr),
+\]
+and \(\E|A|=(\nu+o(1))\sqrt{mnk}\). The largest \(k\)-thin subset has
+\((\sqrt2+o(1))\sqrt{mnk}\) members.
+\end{corollary}\uses{thm:sharp, prop:upper, lem:lower, eq:super, rem:size}
+
+\begin{proof}
+We weight each member by \(\ee^\theta\) and repeat the two bounds of this section. For real
+\(\theta\) let \(Z(\theta)=\sum_A\ee^{\theta|A|}\), where \(A\) runs over the \(k\)-thin subsets of
+\([m]\times[n]\), and let \(I(\theta)=\int_0^\infty\ln(1+\ee^{\theta-z})\dd z\). We show that, for each
+fixed \(\theta\),
+\begin{equation}\label{eq:weighted}
+ \ln Z(\theta)=(2+o(1))\sqrt{I(\theta)\,mnk}.
+\end{equation}
+For \(\theta=0\) this is Theorem~\ref{thm:sharp}, because \(I(0)=\pi^2/12\).
+
+For the upper bound, put the weights into the proof of Proposition~\ref{prop:upper}. The product
+there becomes \(\prod_{r\ge1}(1+\ee^{\theta-\alpha r})\), and \(I(\theta)\) replaces \(\pi^2/12\). So
+\[
+ \ln Z(\theta)\le2\sqrt{I(\theta)\,mn(k+1)}+\ln\binom{m+n}m .
+\]
+
+For the lower bound, follow the proof of Lemma~\ref{lem:lower}, with constants that may also depend
+on \(\theta\). Weights multiply when sets are placed side by side as in~\eqref{eq:super}, and a larger
+grid has a larger sum, so the \(M\times L\) grid again suffices. Write \(Z_{M,L}(\theta)\) for its sum. Now use
+\[
+ \rho(u)=\frac1{1+\ee^{u-\theta}},\qquad\mu=(1+\delta)\sqrt{\frac{I(\theta)}{\gamma k}} .
+\]
+Since \(\int_0^\infty u\rho(u)\dd u=I(\theta)\), and the boundary terms
+\(\ln(1+\ee^\theta)(1+1/\gamma)/\mu\) and \(\rho(0)\) are again \(o(k)\), the random set is \(k\)-thin with probability
+\(1-\eta\) as before. In place of the entropy of this set, take its entropy plus \(\theta\) times its expected
+size. A cell with \(\mu z=u\) contributes
+\[
+ g(u)=H(\rho(u))+\theta\rho(u)=\ln(1+\ee^{\theta-u})+u\rho(u).
+\]
+This is positive, and it decreases for \(u\ge0\) because \(g'(u)=u\rho'(u)\). Also
+\(\int_0^\infty g(u)\dd u=2I(\theta)\). Comparing columns with this integral, as before, gives a total of at least
+\[
+ (1-\delta)\frac{2I(\theta)M}\mu=\frac{1-\delta}{1+\delta}\,2\sqrt{I(\theta)MLk}.
+\]
+The entropy of any random \(k\)-thin set plus \(\theta\) times its expected size is at most
+\(\ln Z_{M,L}(\theta)\). Conditioning on whether our set is \(k\)-thin therefore bounds the total by
+\(\ln2+\ln Z_{M,L}(\theta)+\eta ML(\ln2+|\theta|)\), where we use \(Z_{M,L}(\theta)\ge1\). The rest of the proof is unchanged, and~\eqref{eq:weighted} follows.
+
+Put \(\Lambda(\theta)=2\sqrt{I(\theta)}-2\sqrt{I(0)}\). By~\eqref{eq:weighted},
+\(\ln\E\,\ee^{\theta|A|}=(\Lambda(\theta)+o(1))\sqrt{mnk}\). Since \(I'(0)=\ln2\), we have
+\(\Lambda(0)=0\) and \(\Lambda'(0)=\ln2/\sqrt{\pi^2/12}=\nu\). Markov's inequality for
+\(\ee^{\theta|A|}\), with a small \(\theta\) of either sign, gives the first claim. The second follows,
+because \(|A|=O(\sqrt{mnk})\) by Remark~\ref{rem:size}.
+
+Let \(s\) be the largest size of a \(k\)-thin subset. Remark~\ref{rem:size} gives \(s\le\sqrt{2mn(k+1)}\).
+For \(\theta>0\) we have \(Z(\theta)\le\ee^{\theta s}Z(0)\), so
+\(s\ge(\Lambda(\theta)/\theta-o(1))\sqrt{mnk}\). As \(\theta\to\infty\), \(I(\theta)\sim\theta^2/2\) and
+\(\Lambda(\theta)/\theta\to\sqrt2\).
+\end{proof}
 
 \begin{remark}[Range of Theorem~\ref{thm:sharp}]\label{rem:range}\uses{thm:sharp, prop:upper}
 Let \(k\to\infty\). By symmetry, and after passing to a subsequence, let \(m\le n\). No arm exceeds \(m\), so in the proof of Proposition~\ref{prop:upper} the
@@ -773,6 +843,10 @@ permutations with bounded drop size},
 H.~Cohn, M.~Larsen and J.~Propp, \emph{The shape of a typical boxed plane
 partition}, \href{https://arxiv.org/abs/math/9801059}{New York J. Math.
 \textbf{4} (1998), 137--165}.
+\bibitem{EL}
+P.~Erd\H{o}s and J.~Lehner, \emph{The distribution of the number of summands in the partitions of a
+positive integer}, \href{https://doi.org/10.1215/S0012-7094-41-00826-8}{Duke Math. J. \textbf{8}
+(1941), 335--345}.
 \bibitem{GK}
 A.~L.~L.~Gao and S.~Kitaev, \emph{On partially ordered patterns of length 4 and 5
 in permutations}, \href{https://doi.org/10.37236/8605}{Electron. J. Combin.
